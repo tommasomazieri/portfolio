@@ -11,140 +11,292 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%231d5bb8'/%3E%3C/svg%3E">
+  <noscript><style>.scene{height:auto}.stage{position:static;height:auto;padding:80px 24px}.cap{position:static;width:auto;transform:none;margin-bottom:48px}.viz,#theme{display:none}</style></noscript>
+  <script>
+    // Before the first paint, so the page never flashes the wrong theme.
+    let theme; try { theme = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
   <style>
-    :root {
-      --paper:#fff; --wash:#f3f5f7; --ink:#141a22; --slate:#55606e; --line:#d8dde3; --blue:#27527f;
-      --night:#0e131a; --night-text:#e9edf2; --night-slate:#8e9aa9; --night-line:#28313d; --night-blue:#9cbfe6;
-      --edge:max(clamp(20px,5vw,80px),calc((100vw - 1360px)/2)); --gap:clamp(24px,4vw,64px);
-    }
-    * { box-sizing:border-box; margin:0; }
-    html { scroll-behavior:smooth; scroll-padding-top:64px; }
-    body { font:400 1.0625rem/1.6 'Geist',system-ui,sans-serif; color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; }
-    h1,h2,h3,h4 { font-weight:500; line-height:1.12; text-wrap:balance; }
-    h2 { font-size:clamp(2.1rem,4.2vw,3.6rem); letter-spacing:-.03em; }
-    h3 { font-size:clamp(1.35rem,1.9vw,1.7rem); letter-spacing:-.018em; }
-    h4 { font-size:1.0625rem; font-weight:600; line-height:1.35; }
-    a { color:inherit; text-underline-offset:.22em; text-decoration-thickness:1px; }
-    :focus-visible { outline:2px solid var(--blue); outline-offset:3px; border-radius:3px; }
-    img { display:block; max-width:100%; height:auto; }
-    ul,ol { padding-left:1.1em; } li + li { margin-top:.7em; } li::marker { color:var(--slate); }
-    .skip { position:fixed; left:-999px; z-index:9; background:#fff; padding:12px; } .skip:focus { left:12px; top:12px; }
-    .quiet { color:var(--slate); }
+:root{color-scheme:light;--bg:#f7f8fa;--panel:#fff;--ink:#10161f;--soft:#566170;--line:#d7dde5;--accent:#1d5bb8;--signal:#cf4e2a;--on:#fff;--strong:#10161f;--onstrong:#f7f8fa;--gut:clamp(20px,5.5vw,96px);--nav:60px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0f15;--panel:#151b25;--ink:#eef2f7;--soft:#9aa6b5;--line:#28323f;--accent:#73abff;--signal:#ff8359;--on:#0b0f15;--strong:#16243b;--onstrong:#eef2f7}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav);scrollbar-gutter:stable;background:var(--bg)}
+html:has([popover]:popover-open){overflow:hidden}
+body{font:400 17px/1.55 Geist,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,h4{font-weight:600;line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+.skip{position:fixed;left:-999px;z-index:20}.skip:focus{left:12px;top:12px;background:var(--panel);padding:8px 14px}
+#dots{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
 
-    nav { position:sticky; top:0; z-index:5; height:64px; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:0 var(--edge); background:var(--paper); border-bottom:1px solid var(--line); font-size:.94rem; }
-    nav a { text-decoration:none; } nav .me { font-weight:600; }
-    nav div { display:flex; gap:clamp(14px,2vw,30px); height:100%; }
-    nav div a { display:flex; align-items:center; color:var(--slate); border-bottom:2px solid transparent; border-top:2px solid transparent; white-space:nowrap; }
-    nav div a:hover { color:var(--ink); } nav div a[aria-current] { color:var(--ink); border-bottom-color:var(--blue); }
+nav{position:fixed;inset:0 0 auto;height:var(--nav);z-index:10;display:flex;align-items:center;gap:28px;padding:0 var(--gut);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);font-size:14.5px}
+nav .me{font-weight:600;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav div{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+nav div a{color:var(--soft);text-decoration:none;white-space:nowrap;padding:6px 0}
+nav div a:hover,nav div a[aria-current]{color:var(--ink)}
+nav div a[aria-current]{box-shadow:0 2px 0 var(--accent)}
+nav i{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 0}
+#theme{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+#theme:hover{border-color:var(--ink)}
+#theme svg{width:18px;height:18px}
+[data-theme=dark] .moon,:root:not([data-theme=dark]) .sun{display:none}
 
-    .hero { min-height:calc(100svh - 64px); display:flex; flex-direction:column; justify-content:space-between; gap:64px; padding:clamp(72px,15vh,170px) var(--edge) 40px; }
-    h1 { font-size:clamp(2.9rem,7.6vw,6.9rem); letter-spacing:-.04em; line-height:1.02; } h1 span { display:block; color:var(--blue); }
-    .hero .lead { font-size:clamp(1.2rem,1.75vw,1.55rem); line-height:1.45; color:var(--slate); max-width:34em; margin:32px 0 36px; }
-    .buttons { display:flex; flex-wrap:wrap; gap:12px; }
-    .buttons a { text-decoration:none; font-weight:500; padding:12px 20px; border:1px solid var(--ink); border-radius:6px; }
-    .buttons a:first-child { background:var(--ink); color:#fff; } .buttons a:hover { background:var(--blue); border-color:var(--blue); color:#fff; }
-    .facts { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--gap); border-top:1px solid var(--line); padding-top:22px; font-size:.98rem; line-height:1.45; }
-    .facts dt { color:var(--slate); } .facts dd { margin-top:4px; font-weight:500; }
+/* A scene is a tall section whose stage stays on screen while its captions take turns. */
+.scene{height:calc((var(--n)*.9 + 1)*100vh);height:calc((var(--n)*.9 + 1)*100svh)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.viz{position:absolute;left:46%;right:var(--gut);top:17%;bottom:13%}
+.cap{position:absolute;left:var(--gut);width:36%;top:calc(50% + 24px);transform:translateY(calc(-50% + var(--shift,0px)));display:grid;gap:20px;justify-items:start}
+.cap h1{font-size:clamp(46px,6.6vw,112px);line-height:.98;letter-spacing:-.04em}
+.cap h1 span{display:block;color:var(--accent)}
+.cap h2,.cap h3{font-size:clamp(34px,4.1vw,68px)}
+.cap .big{font-size:clamp(72px,10vw,168px);font-weight:600;line-height:.9;letter-spacing:-.05em;color:var(--accent);font-variant-numeric:tabular-nums}
+.cap p{font-size:clamp(17px,1.45vw,22px);line-height:1.45;color:var(--soft);max-width:30ch}
+.cap .who{font-size:16px;color:var(--ink);font-weight:500;max-width:none}.cap .who span{color:var(--soft);font-weight:400;display:block}
+.cap .step{font-size:17px;color:var(--accent);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:15.5px;font-weight:500;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}.btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.status b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 
-    .part { padding:clamp(88px,12vw,168px) var(--edge); border-top:1px solid var(--line); }
-    .part > h2 { margin-bottom:clamp(40px,5vw,72px); }
-    .row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:20px var(--gap); padding:36px 0 clamp(48px,5.5vw,80px); border-top:1px solid var(--line); }
-    .row:last-child { padding-bottom:0; }
-    .row > header { position:sticky; top:96px; align-self:start; } .row > header p { margin-top:8px; }
-    .row ul { max-width:44em; } .tools { color:var(--slate); font-size:.95rem; margin-top:22px; }
+.pin{position:absolute;z-index:2;left:var(--gut);right:var(--gut);top:calc(var(--nav) + 20px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.pin h3{font-size:clamp(19px,1.7vw,26px);letter-spacing:-.015em}
+.pin ol{list-style:none;padding:0;display:flex;gap:8px;width:min(48.5vw,560px)}
+.pin li{flex:1}.pin li a{display:block;border-top:3px solid var(--line);padding-top:7px;font-size:14px;color:var(--soft);text-decoration:none}
+.pin li a[aria-current]{border-color:var(--accent);color:var(--ink);font-weight:500}
+.product .viz{top:21%}
 
-    .about { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:0 var(--gap); }
-    .about > h2 { position:sticky; top:104px; align-self:start; }
-    .beat { font-size:clamp(1.45rem,2.5vw,2.25rem); line-height:1.34; letter-spacing:-.018em; color:#87919d; transition:color .5s; max-width:25em; }
-    .beat + .beat { margin-top:1.5em; } .beat.on { color:var(--ink); }
-    .interests { grid-column:2; display:grid; grid-template-columns:1fr 1fr; gap:28px var(--gap); margin-top:clamp(56px,7vw,104px); padding-top:28px; border-top:1px solid var(--line); }
+.card{position:absolute;width:35%;left:var(--x);top:var(--y);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(8px,1vw,16px);font-size:clamp(11.5px,1.12vw,17px);line-height:1.3;font-weight:500;box-shadow:0 8px 24px rgb(10 20 40/.08);transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.card i{display:block;font-style:normal;font-size:.86em;font-weight:600;color:var(--soft);margin-bottom:.35em}
+.card.guess{border-style:dashed;border-color:var(--soft)}
+.card .yes{display:none}
+.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:opacity .5s}
+.wires path{fill:none;stroke:var(--soft);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.6}
+.echo i{color:var(--signal)}
+.echo.last{border:2px solid var(--signal)}
+[data-b="0"] .spread,[data-b="0"] .wires,[data-b="3"] .card,[data-b="3"] .wires{opacity:0}
+[data-b="0"] .spread{transform:scale(.8)}
+[data-b="0"] .a{--x:0%!important;--y:4%!important}
+.stage:not([data-b="0"]) .echo{opacity:0;--x:2%!important;--y:37%!important}
+[data-b="2"] .a,[data-b="4"] .a{border:2px solid var(--accent)}
+[data-b="2"] .a .yes,[data-b="4"] .a .yes{display:inline;color:var(--accent)}[data-b="2"] .a .no,[data-b="4"] .a .no{display:none}
+[data-b="2"] .proof,[data-b="4"] .proof{stroke:var(--accent);stroke-width:3;opacity:1}
+[data-b="2"] .b,[data-b="2"] .e{opacity:.35}
+.shot{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%) scale(.92);opacity:0;transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1);border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgb(5 10 20/.28)}
+.shot img{display:block;width:100%;height:auto}
+#design-thinking-platform [data-b="3"] .shot,#no-slop-code [data-b="5"] .shot{opacity:1;transform:translateY(-50%)}
+.hand{position:absolute;opacity:0;transition:opacity .4s;display:flex;font-size:14px;font-weight:500;animation:roam 7s ease-in-out infinite alternate}
+.hand svg{width:18px;height:18px;fill:var(--c)}.hand span{background:var(--c);color:var(--on);border-radius:5px;padding:2px 8px;margin:12px 0 0 -2px;white-space:nowrap}
+[data-b="4"] .hand{opacity:1}
+@keyframes roam{33%{transform:translate(50px,-28px)}66%{transform:translate(-20px,34px)}to{transform:translate(36px,18px)}}
 
-    .say { font-size:clamp(1.3rem,2.05vw,1.8rem); line-height:1.38; letter-spacing:-.015em; max-width:28em; }
-    .method { list-style:none; padding:0; margin:44px 0; counter-reset:s; }
-    .method li { display:grid; grid-template-columns:2.2em minmax(0,1fr) minmax(0,2fr); gap:0 18px; margin:0; padding:18px 0; border-top:1px solid var(--line); counter-increment:s; } .method li:last-child { border-bottom:1px solid var(--line); }
-    .method li::before { content:counter(s); color:var(--blue); font-weight:500; }
-    .pair { display:grid; grid-template-columns:1fr 1fr; gap:28px var(--gap); } .pair p, .interests p { margin-top:6px; color:var(--slate); }
+.flat{background:var(--bg);padding:clamp(80px,13vh,150px) var(--gut)}
+.flat>h2{font-size:clamp(36px,4.6vw,76px);max-width:16ch;margin-bottom:clamp(32px,5vh,60px)}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tile{grid-column:span 2;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;min-height:230px;display:flex;flex-direction:column;gap:6px}
+.tile h3{font-size:21px;letter-spacing:-.015em;line-height:1.2}
+.tile p{color:var(--soft);font-size:16px;line-height:1.4}
+.tile .art{margin-bottom:auto;width:100%;height:120px;padding-bottom:16px}
+.art{display:block;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .h{stroke:var(--accent)}.art .f{fill:var(--accent);stroke:none}.art .g{stroke:var(--line)}.art .k{fill:var(--ink);stroke:none}
+.about .tiles{grid-template-columns:repeat(12,1fr)}.about .tile{grid-column:span 3}.about .wide{grid-column:span 8}.about .wide+.tile{grid-column:span 4}
+.wide{background:var(--strong);color:var(--onstrong);border-color:var(--strong);justify-content:flex-end}
+.wide h3{font-size:clamp(26px,2.7vw,42px);line-height:1.1}.wide p{color:inherit;opacity:.75;font-size:18px}
+button.tile{width:100%;transition:transform .25s,border-color .25s}button.tile:hover{transform:translateY(-4px);border-color:var(--accent)}
+.more .tile{min-height:290px}.more .tile .art{height:150px}.more .tile:nth-child(-n+4){grid-column:span 3}
+.flat>.btn{margin-top:28px}
 
-    .night { background:var(--night); color:var(--night-text); padding:clamp(88px,12vw,168px) 0 0; } .night :focus-visible { outline-color:var(--night-blue); }
-    .night > h2, .story > header { padding:0 var(--edge); }
-    .story { padding-top:clamp(56px,7vw,104px); } .story + .story { margin-top:clamp(40px,6vw,90px); }
-    .story > header { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px var(--gap); align-items:baseline; } .story > header::before { content:''; grid-column:1/-1; border-top:1px solid var(--night-line); margin-bottom:28px; }
-    .story h3 { font-size:clamp(1.8rem,3.4vw,3rem); letter-spacing:-.03em; } .story > header p { font-size:clamp(1.15rem,1.6vw,1.4rem); color:var(--night-slate); line-height:1.4; }
-    .reel { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr); gap:var(--gap); padding:0 var(--edge); }
-    .stage { position:sticky; top:64px; height:calc(100vh - 64px); display:flex; flex-direction:column; justify-content:center; gap:18px; }
-    .screen { position:relative; width:100%; aspect-ratio:16/10; max-height:72vh; overflow:hidden; border-radius:10px; border:1px solid var(--night-line); background:#0b0d10; }
-    .screen img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.1s cubic-bezier(.3,.7,.1,1),opacity .6s; }
-    .screen .second { opacity:0; } [data-c=now] .second,[data-c=next] .second { opacity:1; }
-    #design-thinking-platform[data-c=problem] img { transform:scale(1.7) translate(3%,9%); }
-    #design-thinking-platform[data-c=approach] img { transform:scale(1.22) translate(2%,3%); }
-    #design-thinking-platform[data-c=now] img { transform:scale(1.6) translate(15%,0); }
-    #no-slop-code[data-c=problem] img { transform:scale(1.6) translate(6%,4%); }
-    .track { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; font-size:.94rem; }
-    .track a { text-decoration:none; color:var(--night-slate); border-top:2px solid var(--night-line); padding-top:9px; transition:color .4s,border-color .4s; } .track a:hover { color:var(--night-text); }
-    [data-c=problem] .track a:nth-child(1),[data-c=approach] .track a:nth-child(2),[data-c=now] .track a:nth-child(3),[data-c=next] .track a:nth-child(4) { color:var(--night-text); border-color:var(--night-blue); }
-    .step { min-height:78vh; display:flex; flex-direction:column; justify-content:center; color:var(--night-slate); transition:color .5s; line-height:1.62; } .step:first-child { min-height:calc(100vh - 64px); } .step:last-child { min-height:calc(100vh - 64px); }
-    .step h4 { font-size:clamp(1.45rem,2vw,1.85rem); font-weight:500; letter-spacing:-.02em; margin-bottom:16px; } .step p + p { margin-top:1em; } .step p:has(.status:empty) { display:none; }
-    [data-c=problem] .step[data-c=problem],[data-c=approach] .step[data-c=approach],[data-c=now] .step[data-c=now],[data-c=next] .step[data-c=next] { color:var(--night-text); }
-    .status { display:block; border-top:1px solid var(--night-line); padding-top:18px; margin-top:10px; font-size:.98rem; } .status b { display:block; font-size:2.6rem; font-weight:500; letter-spacing:-.03em; line-height:1.15; color:var(--night-blue); }
+.line{display:grid;gap:4px}
+.bar{display:block;width:100%;padding:9px 0;position:relative}
+.bar span{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;margin-left:var(--l);font-size:16px;white-space:nowrap}
+.bar.late span{margin:0 calc(100% - var(--l) - var(--w)) 0 0;justify-content:flex-end}
+.bar b{font-weight:600}.bar small{font-size:15px;color:var(--soft)}
+.bar em{display:block;height:14px;margin:7px 0 0 var(--l);width:var(--w);min-width:8px;border-radius:7px;background:var(--soft);transform:scaleX(0);transform-origin:0 0;transition:transform 1s cubic-bezier(.2,.8,.2,1) var(--d)}
+.bar.study em{background:var(--accent)}.in .bar em{transform:none}
+.bar:hover b{text-decoration:underline;text-underline-offset:4px}
+.years{display:grid;grid-template-columns:7fr repeat(6,12fr);border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:14px;color:var(--soft)}
+.key{display:flex;gap:20px;font-size:15px;color:var(--soft);margin-bottom:22px}.key span::before{content:"";display:inline-block;width:22px;height:10px;border-radius:5px;margin-right:8px;background:var(--soft)}.key .s::before{background:var(--accent)}
 
-    .more { border-top:0; }
-    .more > h3 { font-size:clamp(1.6rem,2.6vw,2.3rem); letter-spacing:-.025em; margin-bottom:36px; }
-    .project { border-top:1px solid var(--line); } .project:last-child { border-bottom:1px solid var(--line); }
-    summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) 92px; gap:10px var(--gap); padding:28px 0; } summary::-webkit-details-marker { display:none; }
-    summary p { color:var(--slate); } summary:hover h4 { color:var(--blue); } summary h4 { font-size:clamp(1.2rem,1.6vw,1.4rem); font-weight:500; letter-spacing:-.015em; } summary small { display:block; font-size:.95rem; color:var(--slate); font-weight:400; letter-spacing:0; margin-top:6px; }
-    .open { text-align:right; color:var(--blue); font-weight:500; } .open::after { content:'Details'; } [open] .open::after { content:'Close'; }
-    .inside { display:grid; grid-template-columns:repeat(3,1fr); gap:32px var(--gap); background:var(--wash); border-radius:8px; padding:clamp(20px,2.6vw,36px); margin-bottom:32px; font-size:1rem; }
-    .inside h5 { font-size:1rem; font-weight:600; margin-bottom:10px; } .inside p + h5 { margin-top:24px; }
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(32px,6vw,110px)}
+.skills h3{font-size:19px;letter-spacing:-.01em;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.chips li{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 13px;font-size:16px}
+.langs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.langs h3{grid-column:1/-1;margin:0}
+.langs p{display:flex;justify-content:space-between;font-weight:500;margin-bottom:9px}.langs p span{color:var(--soft);font-weight:400}
+.langs i{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.langs i u{height:10px;border-radius:3px;background:var(--line)}.langs i u.on{background:var(--accent)}
+.want{list-style:none;padding:0;display:grid;gap:14px;font-size:clamp(17px,1.35vw,20px)}.want b{display:block;font-weight:600}.want span{color:var(--soft)}
 
-    .table { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); } .table > * { border-top:1px solid var(--line); padding:18px 0; margin:0; } .table dt { font-weight:600; } .table dd { color:var(--slate); padding-left:calc(var(--gap)*.66); }
-    .next { background:var(--wash); } .next .say { margin-bottom:clamp(44px,5vw,72px); } .thirds { display:grid; grid-template-columns:repeat(3,1fr); gap:32px var(--gap); } .thirds > div { border-top:1px solid #b9c1cb; padding-top:18px; } .thirds p { color:var(--slate); margin-top:10px; }
-    footer { padding:clamp(80px,10vw,140px) var(--edge) 36px; border-top:1px solid var(--line); } footer h2 + p { font-size:1.2rem; color:var(--slate); margin:18px 0 32px; max-width:34em; }
-    .mail { font-size:clamp(1.35rem,3vw,2.4rem); font-weight:500; letter-spacing:-.02em; color:var(--blue); } .links { display:flex; gap:26px; margin:26px 0 clamp(64px,8vw,110px); } footer small { font-size:.9rem; color:var(--slate); }
+footer{background:var(--strong);color:var(--onstrong);padding:clamp(80px,16vh,170px) var(--gut) 36px}
+footer h2{font-size:clamp(40px,6vw,96px);letter-spacing:-.035em}
+footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 26px;text-underline-offset:.18em;text-decoration-thickness:2px}
+.links{display:flex;gap:24px;margin-bottom:90px}footer small{font-size:14px;opacity:.7}
 
-    @media (max-width:860px) {
-      nav { padding:0 0 0 var(--edge); height:56px; } nav .me { display:none; } nav div { overflow-x:auto; gap:20px; padding-right:var(--edge); scrollbar-width:none; }
-      html { scroll-padding-top:56px; }
-      .facts { grid-template-columns:1fr 1fr; gap:22px; } .hero { min-height:0; }
-      .row, .about, .story > header, .inside, .pair, .thirds, summary { grid-template-columns:minmax(0,1fr); }
-      .row > header, .about > h2 { position:static; } .about > h2 { margin-bottom:36px; } .interests { grid-column:1; }
-      .method li { grid-template-columns:2.2em minmax(0,1fr); } .method li p { grid-column:2; }
-      .reel { display:block; padding:0; } .stage { height:auto; top:56px; z-index:1; background:var(--night); padding:18px var(--edge) 14px; gap:12px; } .track { font-size:.84rem; }
-      .step, .step:first-child, .step:last-child { min-height:66vh; padding:28px var(--edge); justify-content:start; }
-      .open { text-align:left; } .table { grid-template-columns:1fr; } .table dt { padding-bottom:0; } .table dd { border:0; padding:4px 0 18px; }
-    }
-    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+[popover]{margin:auto;width:min(760px,calc(100vw - 24px));max-height:min(86vh,900px);overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:clamp(24px,4vw,48px);overscroll-behavior:contain}
+[popover]::backdrop{background:rgb(5 9 15/.6)}
+[popover] .x{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);text-align:center;font-size:20px;line-height:1}
+[popover] h2{font-size:32px;margin-bottom:20px;padding-right:50px}[popover] h3,[popover] h4,[popover] h5{font-size:18px;line-height:1.3;letter-spacing:-.01em;margin:22px 0 6px;font-weight:600}
+[popover] p,[popover] li{font-size:16.5px;line-height:1.6;max-width:68ch}[popover] p+p{margin-top:12px}[popover] ul,[popover] ol{padding-left:20px;display:grid;gap:8px}[popover] .quiet+ul,[popover] .say+ol{margin-top:18px}[popover] small{display:block;color:var(--soft);font-size:15px;font-weight:400}[popover] .tools,[popover] .quiet{color:var(--soft);margin-top:10px}
+
+@media(max-width:860px){
+ nav{gap:14px}nav .me{display:none}nav div{gap:16px;flex:1;min-width:0;mask:linear-gradient(90deg,#000 92%,transparent)}
+ .viz,.product .viz{left:var(--gut);right:var(--gut);top:calc(var(--nav) + 34px);bottom:47%}
+ .cap{width:auto;right:var(--gut);top:57%;transform:translateY(var(--shift,0px));gap:12px}
+ .cap .big{font-size:84px}.cap h2,.cap h3{font-size:33px}
+ .pin{display:block;top:calc(var(--nav) + 8px)}.pin h3{font-size:19px}.pin ol{width:auto;margin-top:10px}.pin li a{font-size:13px;padding-top:4px}
+ .product .viz{top:calc(var(--nav) + 100px);bottom:43%}.product .cap{top:60%}
+ .hero .cap:first-child{top:50%}.hero .viz{bottom:55%}
+ .card{border-radius:8px}
+ #next .viz{bottom:61%}#next .cap{top:42%}.want{gap:8px}
+ .about .tile:last-child{grid-column:1/-1!important}
+ .tile,.more .tile,.more .tile:nth-child(-n+4){grid-column:span 6;min-height:0}.tile .art{margin-bottom:8px}.more .tile .art{height:120px}
+ .about .tile,.about .wide+.tile{grid-column:span 6;padding:18px}.about .wide{grid-column:1/-1;padding:24px}.about .tile .art{height:84px}
+ .skills,.langs{grid-template-columns:1fr}.langs{grid-template-columns:1fr 1fr}
+ .years span:first-child{visibility:hidden}.bar small{font-size:14px}
+ .years{font-size:12px}
+}
+@media(max-width:860px) and (max-height:720px){.cap{gap:8px;top:53%}.viz{bottom:50%}.product .cap{top:56%}.product .viz{bottom:46%}.cap .big{font-size:60px}.cap h2,.cap h3{font-size:28px}.cap p{font-size:16px}.btn{padding:8px 15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <canvas id="dots" aria-hidden="true"></canvas>
   <nav aria-label="Sections">
     <a class="me" href="#hero">Tommaso Mazieri</a>
     <div><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#next">Next step</a><a href="#contact">Contact</a></div>
+    <button id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="moon" d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.500 10.500z"/><g class="sun"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5"/></g></svg></button>
+    <i></i>
   </nav>
   <main id="main">
-  <header class="hero" id="hero">
-    <div>
-      <h1>Tommaso Mazieri <span>Venture builder</span></h1>
-      <p class="lead">I take a messy problem, break it down to what drives it, test the answer and build what holds up, from the first conversation to a working product.</p>
-      <div class="buttons"><a href="mailto:tommaz.inv@gmail.com">Get in touch</a><a href="#projects">See my projects</a></div>
+  <section class="scene hero" id="hero" data-nav="hero" style="--n:4">
+    <div class="stage" data-b="0">
+      <article class="cap" data-shape="cloud"><h1>Tommaso Mazieri <span>Venture builder</span></h1><p>I take a messy problem.</p><div class="btns"><a class="btn main" href="#contact">Get in touch</a><a class="btn" href="#projects">See my projects</a></div></article>
+      <article class="cap" data-shape="tree"><h2>Break it down to what drives it.</h2></article>
+      <article class="cap" data-shape="test"><h2>Test the answer.</h2><p>Cheaply, before building it.</p></article>
+      <article class="cap" data-shape="window"><h2>Build what holds up.</h2></article>
+      <div class="viz" aria-hidden="true"></div>
     </div>
-    <dl class="facts">
-      <div><dt>Today</dt><dd>Growth Manager at Almedia, Berlin</dd></div>
-      <div><dt>Building</dt><dd>Design Thinking Platform and no-slop-code</dd></div>
-      <div><dt>Before</dt><dd>PwC Advisory, Milan</dd></div>
-      <div><dt>Studied</dt><dd>MSc in Innovation &amp; Technology Management</dd></div>
-    </dl>
-  </header>
-  <section class="part about" id="about">
-    <h2>About</h2>
-    <div>
-      <p class="beat on">I learn by building things. When I get curious about something, whether it is a piece of software, a market or a physical system, I read a bit and then start making something with it. That is how I end up understanding it.</p>
-      <p class="beat">I studied business administration in Bologna. Then I did two master's degrees at the same time, one in innovation and technology management in Milan and one in agribusiness in Rome, because I wanted to know both the business side and the technology side.</p>
-      <p class="beat">At PwC in Milan I helped coordinate the eleven workstreams of a large automotive IT program. One of them had already failed twice. A colleague and I took it over and got it moving again.</p>
-      <p class="beat">Now I am a Growth Manager at Almedia, a very innovative startup in Berlin. I run client accounts the way you would run a product, and I own their KPIs. When an account has a problem, I work out what is causing it, fix that, and check the numbers to see if it worked. My team is small and very autonomous, a bit like a startup inside the startup, and we are building our own account management system. I also build the tools I need for my own accounts, to keep track of their issues and make the daily work more efficient.</p>
-      <p class="beat">In my own time I am building two software products, the Design Thinking Platform and no-slop-code. I also made a strategy video game, Bricks &amp; Bribes, which has a free demo on itch.io. I have also tried out AI agents for design thinking, and I built a hydroponic farm at home to see how growing food that way really works.</p>
-      <p class="beat">I think the people who help innovation most are the ones who can do both the strategy and the technical work.</p>
+  </section>
+  <section class="flat about" id="about" data-nav="about">
+    <h2>I learn by building things.</h2>
+    <div class="tiles">
+      <div class="tile wide"><p>Right now</p><h3>Growth Manager at Almedia by day. Two software products of my own after work.</h3></div>
+      <div class="tile"><svg class="art" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="" d="M30 18l19 11v22l-19 11-19-11v-22z"/><path class="h" d="M68 18l19 11v22l-19 11-19-11v-22z"/><path class="" d="M106 18l19 11v22l-19 11-19-11v-22z"/><path class="" d="M49 51l19 11v22l-19 11-19-11v-22z"/><path class="" d="M87 51l19 11v22l-19 11-19-11v-22z"/><circle class="f" cx="68" cy="40" r="7"/></svg><h3>Strategy games</h3><p>Boardgames and videogames.</p></div>
+      <div class="tile"><svg class="art" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M8 12h92a8 8 0 018 8v36a8 8 0 01-8 8H42L24 82V64H8z"/><path class="h" d="M126 40h58a8 8 0 018 8v32a8 8 0 01-8 8h-8v16l-16-16H94a8 8 0 01-8-8v-4"/><path d="M26 32h56M26 46h36"/></svg><h3>Languages</h3><p>Four so far.</p></div>
+      <div class="tile"><svg class="art" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M4 108h150M78 108V48"/><path class="h" d="M78 62C78 34 56 22 28 22c0 28 18 42 50 40zM78 48c0-24 18-38 46-38 0 26-16 40-46 38z"/></svg><h3>Agricultural innovation</h3><p>Where I think the next revolution starts.</p></div>
+      <div class="tile"><svg class="art" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M42 26L10 60l32 34M118 26l32 34-32 34"/><path class="h" d="M94 18L66 102"/></svg><h3>Technology</h3><p>How things work, and where they break.</p></div>
+      <div class="tile"><svg class="art" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M30 14L52 6l28 34 28-34 22 8M52 6l-34 18v84M108 6l34 18v84M80 40L52 72M80 40l28 32"/><path class="h" stroke-width="3" d="M34 76h92M34 88h92M76 88l-14 26M84 88l14 26"/><rect class="f" x="70" y="73" width="20" height="18" rx="5"/></svg><h3>Judo</h3><p>On pause for now.</p></div>
     </div>
+    <button class="btn" popovertarget="story-about">More about me</button>
+  </section>
+  <section class="scene " id="experience" data-nav="experience" style="--n:3">
+    <div class="stage" data-b="0">
+      <article class="cap" data-shape="loop"><p class="who">Almedia, Berlin<span>Growth Manager, since November 2026</span></p><h2>I run client accounts like products.</h2><button class="btn" popovertarget="story-almedia">Full story</button></article>
+      <article class="cap" data-shape="team"><p class="who">Almedia, Berlin<span>Growth Manager, since November 2026</span></p><h2>A startup inside the startup.</h2><p>My small team is building our own account management system.</p></article>
+      <article class="cap" data-shape="tools"><p class="who">Almedia, Berlin<span>Growth Manager, since November 2026</span></p><h2>I build my own tools.</h2><p>They track the issues on my accounts and save us daily work.</p></article>
+      <div class="viz" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="scene " id="pwc" data-nav="experience" style="--n:3">
+    <div class="stage" data-b="0">
+      <article class="cap" data-shape="lanes"><p class="who">PwC Italy, Milan<span>Consultant intern, Dec 2025 to Feb 2026</span></p><h2>11 workstreams. One had failed twice.</h2></article>
+      <article class="cap" data-shape="lanesFixed"><p class="who">PwC Italy, Milan<span>Consultant intern, Dec 2025 to Feb 2026</span></p><h2>A colleague and I got it moving again.</h2></article>
+      <article class="cap" data-shape="days"><p class="who">PwC Italy, Milan<span>Consultant intern, Dec 2025 to Feb 2026</span></p><p class="big">−60%</p><p>Meeting minutes in two days instead of a week, with an AI-assisted workflow.</p><button class="btn" popovertarget="story-pwc">Full story</button></article>
+      <div class="viz" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="scene " id="beecoms" data-nav="experience" style="--n:2">
+    <div class="stage" data-b="0">
+      <article class="cap" data-shape="hundred"><p class="who">BeeComs, Bologna<span>Sales intern, Oct 2023 to Feb 2024</span></p><p class="big">10%</p><p>replied, on 100+ cold contacts a day.</p></article>
+      <article class="cap" data-shape="inbound"><p class="who">BeeComs, Bologna<span>Sales intern, Oct 2023 to Feb 2024</span></p><h2>Then I made buyers come to us.</h2><p>First inbound channel, zero marketing budget.</p><button class="btn" popovertarget="story-beecoms">Full story</button></article>
+      <div class="viz" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="flat" id="education" data-nav="education">
+    <h2>Two master’s degrees at once.</h2>
+    <p class="key"><span class="s">Study</span><span>Work</span></p>
+    <div class="line">
+      <button class="bar" style="--l:0.00%;--w:3.80%;--d:0.0s" popovertarget="story-binaglia"><span><b>f.lli Binaglia</b><small>Accounting clerk</small></span><em></em></button>
+      <button class="bar study" style="--l:3.80%;--w:54.43%;--d:0.1s" popovertarget="story-bsc"><span><b>BSc Business Administration</b><small>Bologna, 3.5 / 4.0</small></span><em></em></button>
+      <button class="bar" style="--l:50.63%;--w:6.33%;--d:0.2s" popovertarget="story-beecoms"><span><b>BeeComs</b><small>Sales intern</small></span><em></em></button>
+      <button class="bar study late" style="--l:64.56%;--w:29.11%;--d:0.3s" popovertarget="story-msc"><span><b>MSc Innovation &amp; Technology</b><small>Milan, 3.96 / 4.0</small></span><em></em></button>
+      <button class="bar study late" style="--l:65.82%;--w:15.19%;--d:0.4s" popovertarget="story-agri"><span><b>Master in Agribusiness</b><small>Rome, 3.73 / 4.0</small></span><em></em></button>
+      <button class="bar late" style="--l:83.54%;--w:3.80%;--d:0.5s" popovertarget="story-pwc"><span><b>PwC</b><small>Consultant intern</small></span><em></em></button>
+      <button class="bar late" style="--l:97.47%;--w:2.53%;--d:0.6s" popovertarget="story-almedia"><span><b>Almedia</b><small>Now</small></span><em></em></button>
+      <div class="years" aria-hidden="true"><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+    </div>
+  </section>
+  <div id="projects">
+  <section class="scene product" id="design-thinking-platform" data-nav="projects" style="--n:5">
+    <div class="stage" data-b="0">
+      <header class="pin"><h3>Design Thinking Platform</h3><ol><li><a href="#" data-step="problem">Problem</a></li><li><a href="#" data-step="approach">Approach</a></li><li><a href="#" data-step="now">Now</a></li><li><a href="#" data-step="next">Next</a></li></ol></header>
+      <article class="cap" data-shape="grid" data-step="problem"><p class="step">The problem</p><h3>A guess gets repeated until it becomes a “fact”.</h3><p>Then a product gets built on it.</p></article>
+      <article class="cap" data-shape="grid" data-step="approach"><p class="step">How I tackle it</p><h3>Put everything on one board.</h3><p>As quick as Miro, but made only for innovation.</p></article>
+      <article class="cap" data-shape="grid" data-step="approach"><p class="step">How I tackle it</p><h3>A guess stays a guess until you test it.</h3></article>
+      <article class="cap" data-shape="grid" data-step="now"><p class="step">Where it is now</p><h3>It works, and I use it myself.</h3><p>AI agents work on the same boards.</p><p class="status" data-product="design-thinking-platform"></p><button class="btn" popovertarget="story-design-thinking-platform">Full story</button></article>
+      <article class="cap" data-shape="grid" data-step="next"><p class="step">Where it is going</p><h3>Small teams first. Then I want to sell it.</h3></article>
+      <div class="viz" aria-hidden="true"><svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M19 46L50 10"/><path d="M82 46L50 10"/><path class="proof" d="M19 84L19 46"/><path d="M82 84L82 46"/></svg><div class="card spread b" style="--x:32.5%;--y:0%"><i>Issue</i>Homes stay empty for years</div><div class="card spread guess c" style="--x:64%;--y:37%"><i>Guess</i>Owners live in another city</div><div class="card spread d" style="--x:2%;--y:75%"><i>Experiment</i>Offer a rent guarantee to 40 owners</div><div class="card spread e" style="--x:64%;--y:75%"><i>Persona</i>Carla, owner from afar</div><div class="card guess a" style="--x:2%;--y:37%"><i><span class="no">Guess</span><span class="yes">✓ Tested</span></i>Owners fear tenants who do not pay</div><div class="card echo" style="--x:21%;--y:27%"><i>Repeated</i>Owners fear tenants who do not pay</div><div class="card echo" style="--x:43%;--y:50%"><i>Repeated again</i>Owners fear tenants who do not pay</div><div class="card echo last" style="--x:65%;--y:73%"><i>“Fact”</i>Owners fear tenants who do not pay</div><div class="shot"><img src="img/design-thinking-platform.webp" width="2160" height="1350" loading="lazy" alt=""></div><div class="hand" style="left:38%;top:26%;--c:var(--accent);animation-delay:0s"><svg viewBox="0 0 18 18"><path d="M1 1l15 6-7 2-3 7z"/></svg><span>You</span></div><div class="hand" style="left:42%;top:60%;--c:var(--signal);animation-delay:-3s"><svg viewBox="0 0 18 18"><path d="M1 1l15 6-7 2-3 7z"/></svg><span>Teammate</span></div><div class="hand" style="left:44%;top:88%;--c:var(--accent);animation-delay:-5s"><svg viewBox="0 0 18 18"><path d="M1 1l15 6-7 2-3 7z"/></svg><span>Teammate</span></div></div>
+    </div>
+  </section>
+  <section class="scene product" id="no-slop-code" data-nav="projects" style="--n:7">
+    <div class="stage" data-b="0">
+      <header class="pin"><h3>no-slop-code</h3><ol><li><a href="#" data-step="problem">Problem</a></li><li><a href="#" data-step="approach">Approach</a></li><li><a href="#" data-step="now">Now</a></li><li><a href="#" data-step="next">Next</a></li></ol></header>
+      <article class="cap" data-shape="window" data-step="problem"><p class="step">The problem</p><h3>AI writes software that looks good.</h3></article>
+      <article class="cap" data-shape="tangle" data-step="problem"><p class="step">The problem</p><h3>Underneath, it is a mess.</h3><p>It breaks easily and it hardly scales.</p></article>
+      <article class="cap" data-shape="map" data-step="approach"><p class="step">How I tackle it</p><h3>See the whole code on one map.</h3></article>
+      <article class="cap" data-shape="ripple" data-step="approach"><p class="step">How I tackle it</p><h3>Know what a change will break.</h3></article>
+      <article class="cap" data-shape="gate" data-step="approach"><p class="step">How I tackle it</p><h3>Code that breaks a rule is rejected.</h3><p>Agents ignored my written instructions, so I made them automatic checks.</p></article>
+      <article class="cap" data-shape="grid" data-step="now"><p class="step">Where it is now</p><h3>A health score from 0 to 10.</h3><p>I use it every day on my own products.</p><p class="status" data-product="no-slop-code"></p><button class="btn" popovertarget="story-no-slop-code">Full story</button></article>
+      <article class="cap" data-shape="grow" data-step="next"><p class="step">Where it is going</p><h3>Real software from people who cannot code.</h3></article>
+      <div class="viz" aria-hidden="true"><div class="shot"><img src="img/no-slop-code-health.webp" width="2160" height="1350" loading="lazy" alt=""></div></div>
+    </div>
+  </section>
+  <section class="flat more" id="more" data-nav="projects">
+    <h2>Other things I built.</h2>
+    <div class="tiles">
+      <button class="tile" popovertarget="story-boardgame"><svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="g" d="M0 140h290"/><rect class="" x="6" y="92" width="38" height="48"/><rect class="" x="54" y="54" width="38" height="86"/><rect class="h" x="102" y="14" width="38" height="126"/><rect class="" x="150" y="76" width="38" height="64"/><rect class="" x="198" y="36" width="38" height="104"/><rect class="" x="246" y="102" width="38" height="38"/><path class="h" d="M112 34h18M112 54h18M112 74h18"/><circle class="f" cx="121" cy="4" r="5"/></svg><h3>Bricks & Bribes</h3><p>A strategy video game. Free demo on itch.io.</p></button>
+      <button class="tile" popovertarget="story-siting"><svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><circle class="k" opacity="0.6" cx="8" cy="12" r="6"/><circle class="k" opacity="0.18" cx="8" cy="33" r="3"/><circle class="k" opacity="0.18" cx="8" cy="54" r="3"/><circle class="k" opacity="0.18" cx="8" cy="75" r="3"/><circle class="k" opacity="0.6" cx="8" cy="96" r="6"/><circle class="k" opacity="0.18" cx="28" cy="12" r="3"/><circle class="k" opacity="0.6" cx="28" cy="33" r="6"/><circle class="k" opacity="0.18" cx="28" cy="54" r="3"/><circle class="k" opacity="0.18" cx="28" cy="75" r="3"/><circle class="k" opacity="0.18" cx="28" cy="96" r="3"/><circle class="k" opacity="0.18" cx="48" cy="12" r="3"/><circle class="k" opacity="0.18" cx="48" cy="33" r="3"/><circle class="k" opacity="0.6" cx="48" cy="54" r="6"/><circle class="k" opacity="0.18" cx="48" cy="75" r="3"/><circle class="k" opacity="0.18" cx="48" cy="96" r="3"/><circle class="k" opacity="0.18" cx="68" cy="12" r="3"/><circle class="k" opacity="0.18" cx="68" cy="33" r="3"/><circle class="k" opacity="0.18" cx="68" cy="54" r="3"/><circle class="k" opacity="0.6" cx="68" cy="75" r="6"/><circle class="k" opacity="0.18" cx="68" cy="96" r="3"/><circle class="k" opacity="0.18" cx="68" cy="117" r="3"/><circle class="k" opacity="0.18" cx="68" cy="138" r="3"/><circle class="k" opacity="0.6" cx="88" cy="12" r="6"/><circle class="k" opacity="0.18" cx="88" cy="33" r="3"/><circle class="k" opacity="0.18" cx="88" cy="54" r="3"/><circle class="k" opacity="0.18" cx="88" cy="75" r="3"/><circle class="k" opacity="0.6" cx="88" cy="96" r="6"/><circle class="k" opacity="0.18" cx="88" cy="117" r="3"/><circle class="k" opacity="0.18" cx="88" cy="138" r="3"/><circle class="k" opacity="0.18" cx="108" cy="12" r="3"/><circle class="k" opacity="0.6" cx="108" cy="33" r="6"/><circle class="k" opacity="0.18" cx="108" cy="54" r="3"/><circle class="k" opacity="0.18" cx="108" cy="75" r="3"/><circle class="k" opacity="0.18" cx="108" cy="96" r="3"/><circle class="k" opacity="0.6" cx="108" cy="117" r="6"/><circle class="k" opacity="0.18" cx="108" cy="138" r="3"/><circle class="k" opacity="0.18" cx="128" cy="12" r="3"/><circle class="k" opacity="0.18" cx="128" cy="33" r="3"/><circle class="k" opacity="0.6" cx="128" cy="54" r="6"/><circle class="k" opacity="0.18" cx="128" cy="75" r="3"/><circle class="k" opacity="0.18" cx="128" cy="96" r="3"/><circle class="k" opacity="0.18" cx="128" cy="117" r="3"/><circle class="k" opacity="0.6" cx="128" cy="138" r="6"/><circle class="k" opacity="0.18" cx="148" cy="12" r="3"/><circle class="k" opacity="0.18" cx="148" cy="33" r="3"/><circle class="k" opacity="0.18" cx="148" cy="54" r="3"/><circle class="k" opacity="0.6" cx="148" cy="75" r="6"/><circle class="k" opacity="0.18" cx="148" cy="96" r="3"/><circle class="k" opacity="0.18" cx="148" cy="117" r="3"/><circle class="k" opacity="0.18" cx="148" cy="138" r="3"/><circle class="k" opacity="0.6" cx="168" cy="12" r="6"/><circle class="k" opacity="0.18" cx="168" cy="33" r="3"/><circle class="k" opacity="0.18" cx="168" cy="54" r="3"/><circle class="k" opacity="0.18" cx="168" cy="75" r="3"/><circle class="k" opacity="0.6" cx="168" cy="96" r="6"/><circle class="k" opacity="0.18" cx="168" cy="117" r="3"/><circle class="k" opacity="0.18" cx="168" cy="138" r="3"/><circle class="k" opacity="0.18" cx="188" cy="12" r="3"/><circle class="k" opacity="0.6" cx="188" cy="33" r="6"/><circle class="k" opacity="0.18" cx="188" cy="54" r="3"/><circle class="k" opacity="0.18" cx="188" cy="75" r="3"/><circle class="k" opacity="0.18" cx="188" cy="96" r="3"/><circle class="k" opacity="0.6" cx="188" cy="117" r="6"/><circle class="k" opacity="0.18" cx="188" cy="138" r="3"/><circle class="k" opacity="0.18" cx="208" cy="12" r="3"/><circle class="k" opacity="0.18" cx="208" cy="33" r="3"/><circle class="k" opacity="0.6" cx="208" cy="54" r="6"/><circle class="k" opacity="0.18" cx="208" cy="75" r="3"/><circle class="k" opacity="0.18" cx="208" cy="96" r="3"/><circle class="k" opacity="0.18" cx="208" cy="117" r="3"/><circle class="k" opacity="0.6" cx="208" cy="138" r="6"/><circle class="k" opacity="0.18" cx="228" cy="12" r="3"/><circle class="k" opacity="0.18" cx="228" cy="33" r="3"/><circle class="k" opacity="0.18" cx="228" cy="54" r="3"/><circle class="k" opacity="0.6" cx="228" cy="75" r="6"/><circle class="k" opacity="0.18" cx="228" cy="96" r="3"/><circle class="k" opacity="0.18" cx="228" cy="117" r="3"/><circle class="k" opacity="0.18" cx="228" cy="138" r="3"/><circle class="k" opacity="0.18" cx="248" cy="54" r="3"/><circle class="k" opacity="0.18" cx="248" cy="75" r="3"/><circle class="k" opacity="0.6" cx="248" cy="96" r="6"/><circle class="k" opacity="0.18" cx="248" cy="117" r="3"/><circle class="k" opacity="0.18" cx="248" cy="138" r="3"/><circle class="k" opacity="0.18" cx="268" cy="54" r="3"/><circle class="k" opacity="0.18" cx="268" cy="75" r="3"/><circle class="k" opacity="0.18" cx="268" cy="96" r="3"/><circle class="k" opacity="0.6" cx="268" cy="117" r="6"/><circle class="k" opacity="0.18" cx="268" cy="138" r="3"/><path class="h" stroke-width="3" d="M168 92c-22-26-28-36-28-48a28 28 0 0156 0c0 12-6 22-28 48z" style="fill:var(--panel)"/><circle class="f" cx="168" cy="44" r="10"/></svg><h3>DC Siting Intelligence Tool</h3><p>Finds the best places in Europe for a data center. Built in 24 hours, against 47 teams.</p></button>
+      <button class="tile" popovertarget="story-housing"><svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="" d="M6 144V82l34-30 34 30v62z"/><path class="h" d="M110 144V62l34-30 34 30v82z"/><path class="" d="M214 144V82l34-30 34 30v62z"/><path class="h" stroke-dasharray="2 8" d="M40 34C62 4 122 0 142 18M146 18C172 2 226 6 248 34"/><path d="M32 144v-28h16v28M136 144v-28h16v28M240 144v-28h16v28"/></svg><h3>Neighbor Social Network App</h3><p>Helps young professionals who are new to Milan meet their neighbours.</p></button>
+      <button class="tile" popovertarget="story-techlab"><svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="h" stroke-width="3" d="M132 58h18V40h26v18h18v26h-18v18h-26V84h-18z"/><path class="g" d="M163 71L60 22"/><circle cx="60" cy="22" r="13" style="fill:var(--panel)"/><path class="g" d="M163 71L36 71"/><circle cx="36" cy="71" r="13" style="fill:var(--panel)"/><path class="g" d="M163 71L60 122"/><circle cx="60" cy="122" r="13" style="fill:var(--panel)"/><path class="g" d="M163 71L266 22"/><circle cx="266" cy="22" r="13" style="fill:var(--panel)"/><path class="g" d="M163 71L290 71"/><circle cx="290" cy="71" r="13" style="fill:var(--panel)"/><path class="g" d="M163 71L266 122"/><circle cx="266" cy="122" r="13" style="fill:var(--panel)"/></svg><h3>Technology in Action Lab</h3><p>Which new technologies two private clinics should adopt.</p></button>
+      <button class="tile" popovertarget="story-agentic"><svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M38 75h38M104 75h32M164 75h32M224 75h32"/><circle class="" cx="24" cy="75" r="14"/><circle class="" cx="90" cy="75" r="14"/><circle class="h" cx="150" cy="75" r="14"/><circle class="" cx="210" cy="75" r="14"/><circle class="" cx="270" cy="75" r="14"/><path class="h" d="M270 52C250 4 170 4 150 50M150 100c-20 44-100 44-126 0M144 40l6 10 10-6"/></svg><h3>Design Thinking Agentic Workflows</h3><p>AI agents that run a design thinking process.</p></button>
+      <button class="tile" popovertarget="story-hydroponic"><svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M96 6v138M124 6v138M70 144h80M96 6h28"/><path class="h" d="M96 42c-10-26 -34-28 -52-22c4 20-0 0 52 22z"/><path class="h" d="M124 62c10-26 34-28 52-22c-4 20-0 0 -52 22z"/><path class="h" d="M96 88c-10-26 -34-28 -52-22c4 20-0 0 52 22z"/><path class="h" d="M124 110c10-26 34-28 52-22c-4 20-0 0 -52 22z"/></svg><h3>Home Hydroponic Farm</h3><p>Pak choy, basil and strawberries, watched by sensors I built.</p></button>
+      <button class="tile" popovertarget="story-finance"><svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="g" d="M0 140h290M0 95h290M0 50h290"/><path class="h" stroke-width="3" d="M4 118l42-22 38 16 44-46 40 18 46-40 34 14 38-42"/><circle class="f" cx="286" cy="16" r="7"/></svg><h3>Personal Finance Tracker</h3><p>My own investment tracker, in Python and PostgreSQL.</p></button>
+    </div>
+  </section>
+  </div>
+  <section class="flat" id="skills" data-nav="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Business and strategy</h3><ul class="chips"><li>Consulting delivery</li><li>Project management</li><li>Design Thinking</li><li>Lean Startup</li><li>Corporate strategy</li><li>SEO &amp; digital marketing</li></ul></div>
+      <div><h3>Technical</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>HTML / CSS</li><li>SQL / PostgreSQL</li><li>LangGraph</li><li>Git</li></ul></div>
+      <div><h3>Tools and platforms</h3><ul class="chips"><li>Claude Code</li><li>Microsoft Office Suite</li><li>Semrush (SEO)</li><li>CRM systems</li><li>Accounting software</li></ul></div>
+      <div><h3>Working with people</h3><ul class="chips"><li>Stakeholder management</li><li>Client communication</li><li>Cross-functional teamwork</li><li>Rapid learning</li><li>Attention to detail</li><li>Problem framing</li></ul></div>
+      <div class="langs"><h3>Languages</h3><div><p>Italian<span>Native</span></p><i aria-hidden="true"><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u class=on></u></i></div><div><p>English<span>C1</span></p><i aria-hidden="true"><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u></u></i></div><div><p>Spanish<span>B2</span></p><i aria-hidden="true"><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u></u><u></u></i></div><div><p>German<span>B1</span></p><i aria-hidden="true"><u class=on></u><u class=on></u><u class=on></u><u></u><u></u><u></u></i></div></div>
+    </div>
+  </section>
+  <section class="scene " id="next" data-nav="next" style="--n:1">
+    <div class="stage" data-b="0">
+      <article class="cap" data-shape="grow"><h2>I want to take ideas from zero to something real.</h2><ul class="want"><li><b>Early-stage startups</b><span>Close to the founders</span></li><li><b>Venture building and product</b><span>Business and technology together</span></li><li><b>Innovation and R&amp;D teams</b><span>From study to prototype</span></li></ul><button class="btn" popovertarget="story-next">Full story</button></article>
+      <div class="viz" aria-hidden="true"></div>
+    </div>
+  </section>
+  </main>
+  <footer id="contact" data-nav="contact">
+    <h2>Building something new?</h2>
+    <a class="mail" href="mailto:tommaz.inv@gmail.com">tommaz.inv@gmail.com</a>
+    <p class="links"><a href="https://www.linkedin.com/in/tommaso-mazieri-926283213/">LinkedIn</a><a href="https://github.com/tommasomazieri">GitHub</a></p>
+    <small>© 2026 Tommaso Mazieri. Built with <a href="https://claude.ai/code">Claude Code</a>, because AI-native is the new full-stack.</small>
+  </footer>
+  <div popover id="story-about" aria-label="About me">
+    <button class="x" popovertarget="story-about" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>About me</h2>
+    <p>I learn by building things. When I get curious about something, whether it is a piece of software, a market or a physical system, I read a bit and then start making something with it. That is how I end up understanding it.</p>
+    <p>I studied business administration in Bologna. Then I did two master's degrees at the same time, one in innovation and technology management in Milan and one in agribusiness in Rome, because I wanted to know both the business side and the technology side.</p>
+    <p>At PwC in Milan I helped coordinate the eleven workstreams of a large automotive IT program. One of them had already failed twice. A colleague and I took it over and got it moving again.</p>
+    <p>Now I am a Growth Manager at Almedia, a very innovative startup in Berlin. I run client accounts the way you would run a product, and I own their KPIs. When an account has a problem, I work out what is causing it, fix that, and check the numbers to see if it worked. My team is small and very autonomous, a bit like a startup inside the startup, and we are building our own account management system. I also build the tools I need for my own accounts, to keep track of their issues and make the daily work more efficient.</p>
+    <p>In my own time I am building two software products, the Design Thinking Platform and no-slop-code. I also made a strategy video game, Bricks &amp; Bribes, which has a free demo on itch.io. I have also tried out AI agents for design thinking, and I built a hydroponic farm at home to see how growing food that way really works.</p>
+    <p>I think the people who help innovation most are the ones who can do both the strategy and the technical work.</p>
     <div class="interests">
       <div><h4>Strategy games</h4><p>Boardgames and videogames, the same systems thinking, at lower stakes.</p></div>
       <div><h4>Judo</h4><p>Currently on pause, looking to get back on the mat.</p></div>
@@ -152,12 +304,12 @@
       <div><h4>Tech &amp; entrepreneurship</h4><p>Building things, understanding how they work, finding where they break.</p></div>
       <div><h4>Agricultural innovation</h4><p>Agriculture triggered the industrial revolution. I think it's where the next one starts.</p></div>
     </div>
-  </section>
-  <section class="part" id="experience">
-    <h2>Experience</h2>
-    <article class="row">
-      <header><h3>Almedia</h3><p>Growth Manager, Berlin</p><p class="quiet">Nov 2026 to today</p></header>
-      <div>
+  </div>
+  <div popover id="story-almedia" aria-label="Almedia">
+    <button class="x" popovertarget="story-almedia" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>Almedia</h2>
+    <p>Growth Manager, Berlin</p><p class="quiet">Nov 2026 to today</p>
+    <div>
         <p class="say">I run client accounts the way you would run a product. I follow a scientific method and build the tools I need along the way.</p>
         <ol class="method">
           <li><h4>Find the issue</h4><p>I own the KPIs of my accounts and look for what is wrong or could be better.</p></li>
@@ -170,54 +322,75 @@
           <div><h4>My own tools</h4><p>I build tools to track and manage the issues on my own accounts. A large part of my work is operations, so making our processes more efficient.</p></div>
         </div>
       </div>
-    </article>
-    <article class="row"><header><h3>PwC Italy, Advisory</h3><p>Junior Business &amp; Technology Consultant Intern, Milan</p><p class="quiet">Dec 2025 to Feb 2026</p></header><div><ul><li>Sat at the coordination point for 11 cross-functional workstreams spanning SAP, PLM and MES on a large scale automotive IT program, running meeting governance, the risk and issue log, and the status reporting that fed steering.</li>
+  </div>
+  <div popover id="story-pwc" aria-label="PwC Italy, Advisory">
+    <button class="x" popovertarget="story-pwc" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>PwC Italy, Advisory</h2>
+    <p>Junior Business &amp; Technology Consultant Intern, Milan</p><p class="quiet">Dec 2025 to Feb 2026</p>
+    <div><ul><li>Sat at the coordination point for 11 cross-functional workstreams spanning SAP, PLM and MES on a large scale automotive IT program, running meeting governance, the risk and issue log, and the status reporting that fed steering.</li>
 <li>Picked with one peer to take over the PLM workstream after two failed implementation attempts, becoming the direct line between the client and the software provider and getting the workstream moving again.</li>
-<li>Cut meeting minute turnaround by roughly 60%, from about a week to two days, by introducing an LLM-assisted drafting workflow that left the client review cycle intact.</li></ul><p class="tools">Consulting, stakeholder management, SAP / PLM / MES, LLM-assisted workflows</p></div></article>
-    <article class="row"><header><h3>BeeComs / White Wall srl</h3><p>Sales Intern, Bologna</p><p class="quiet">Oct 2023 to Feb 2024</p></header><div><ul><li>Carried the outbound motion for an IoT beacon product, 100+ cold contacts a day by phone and LinkedIn into B2B accounts, holding a 10% reply rate on first contact and opening conversations with management-level buyers, with the pipeline built and worked in the company CRM.</li>
+<li>Cut meeting minute turnaround by roughly 60%, from about a week to two days, by introducing an LLM-assisted drafting workflow that left the client review cycle intact.</li></ul><p class="tools">Consulting, stakeholder management, SAP / PLM / MES, LLM-assisted workflows</p></div>
+  </div>
+  <div popover id="story-beecoms" aria-label="BeeComs / White Wall srl">
+    <button class="x" popovertarget="story-beecoms" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>BeeComs / White Wall srl</h2>
+    <p>Sales Intern, Bologna</p><p class="quiet">Oct 2023 to Feb 2024</p>
+    <div><ul><li>Carried the outbound motion for an IoT beacon product, 100+ cold contacts a day by phone and LinkedIn into B2B accounts, holding a 10% reply rate on first contact and opening conversations with management-level buyers, with the pipeline built and worked in the company CRM.</li>
 <li>Opened the company's first inbound channel. On a zero marketing budget and unprompted, proposed and launched its first organic search effort, standing up tracking and keyword research (Google Analytics, SEMrush) and taking the site from no organic presence at all to a live, measured channel reaching B2B buyers.</li>
-<li>Built the content that channel ran on, drafting customer success stories and technical explainers on the beacon technology with early OpenAI models, so the search effort had something to rank and the sales conversations had something to point at.</li></ul><p class="tools">B2B sales, CRM, SEO, LLM content</p></div></article>
-    <article class="row"><header><h3>f.lli Binaglia SNC</h3><p>Accountant &amp; Clerk, Po'Bandino (PG)</p><p class="quiet">Jun 2020 to Aug 2020</p></header><div><ul><li>Recorded delivery notes and invoices in accounting software with high accuracy.</li>
-<li>Managed and prepared customer orders, a first exposure to the operational side of a business.</li></ul><p class="tools">Accounting software, operations</p></div></article>
-  </section>
-  <section class="part" id="education">
-    <h2>Education</h2>
-    <article class="row"><header><h3>MSc in Innovation &amp; Technology Management</h3><p>Università Cattolica, Milan</p><p class="quiet">Sep 2024 to Jul 2026</p></header><div><ul><li>GPA 3.96 / 4.0 (109/110 Italian scale)</li>
-<li>Economics of Innovation, Project &amp; People Management, Design Thinking &amp; Start-Up Launch, Strategies for Emerging Technologies</li></ul><p class="tools">Concurrent with the master in Agribusiness Management</p></div></article>
-    <article class="row"><header><h3>Master in Agribusiness Management</h3><p>Rome Business School, Rome</p><p class="quiet">Oct 2024 to Sep 2025</p></header><div><ul><li>GPA 3.73 / 4.0 (28/30 Italian scale)</li>
-<li>Growth Strategy, New Technologies &amp; Innovation in Agribusiness, Sustainable Agribusiness</li></ul></div></article>
-    <article class="row"><header><h3>BSc in Business Administration</h3><p>Università di Bologna, Bologna</p><p class="quiet">Sep 2020 to Mar 2024</p></header><div><ul><li>GPA 3.5 / 4.0 (96/110 Italian final grade)</li>
-<li>Macroeconomics, Corporate Finance, Corporate Strategy</li></ul></div></article>
-  </section>
-  <section id="projects">
-    <div class="night">
-      <h2>Projects</h2>
-    <article class="story" id="design-thinking-platform" data-c="problem">
-      <header><h3>Design Thinking Platform</h3><p>A visual workspace built only for innovation work.</p></header>
-      <div class="reel">
-        <div class="stage">
-          <div class="screen"><img src="img/design-thinking-platform.webp" width="2160" height="1350" alt="A board in the Design Thinking Platform: an issue, two hypotheses, an experiment and a persona, joined by labelled arrows. Example content."></div>
-          <div class="track"><a href="#design-thinking-platform-problem">Problem</a><a href="#design-thinking-platform-approach">Approach</a><a href="#design-thinking-platform-now">Now</a><a href="#design-thinking-platform-next">Next</a></div>
-        </div>
-        <div class="steps"><article class="step" data-c="problem" id="design-thinking-platform-problem"><h4>The problem</h4><p>Innovation is messy and risky. It is hard to research, design and change direction quickly without losing focus or spending a lot of money.</p><p>Teams also forget what they only guessed. After a few meetings a guess is treated as a fact, and the product gets built on top of it.</p></article><article class="step" data-c="approach" id="design-thinking-platform-approach"><h4>How I tackle it</h4><p>It is as quick to use as Miro, but made only for innovation work. Issues, guesses, experiments and evidence each have their own type of card, and the arrows show how they are connected.</p><p>You can see where the project stands and where the opportunities are, and plan the next experiment, research activity or design demo from the board. Guesses stay marked as guesses until you test them.</p></article><article class="step" data-c="now" id="design-thinking-platform-now"><h4>Where it is now</h4><p>The research board and the design board both work. AI agents can use them too, to find what is missing and carry on with the work.</p><p>I am the first user, and I work on it every week.</p><p><span class="status" data-product="design-thinking-platform"></span></p></article><article class="step" data-c="next" id="design-thinking-platform-next"><h4>Where it is going</h4><p>Next I want small teams to work together on the same board. After that I want to sell it to other people who work in innovation.</p></article></div>
-      </div>
-    </article>
-    <article class="story" id="no-slop-code" data-c="problem">
-      <header><h3>no-slop-code</h3><p>Keeps software built by AI at product grade.</p></header>
-      <div class="reel">
-        <div class="stage">
-          <div class="screen"><img src="img/no-slop-code-map.webp" width="2160" height="1350" alt="The no-slop-code map of an example shop: every part of the code is a dot, joined to the parts it depends on."><img class="second" src="img/no-slop-code-health.webp" width="2160" height="1350" alt="The health screen of the same example shop: a score of 6.9 out of 10 and the checks it passes and fails."></div>
-          <div class="track"><a href="#no-slop-code-problem">Problem</a><a href="#no-slop-code-approach">Approach</a><a href="#no-slop-code-now">Now</a><a href="#no-slop-code-next">Next</a></div>
-        </div>
-        <div class="steps"><article class="step" data-c="problem" id="no-slop-code-problem"><h4>The problem</h4><p>AI writes software that looks good and seems to work, but the code is often sloppy. It breaks easily, it is inefficient and it is hard to scale.</p><p>So people who have an idea but cannot code get to a prototype and then get stuck.</p></article><article class="step" data-c="approach" id="no-slop-code-approach"><h4>How I tackle it</h4><p>no-slop-code sits on top of the AI coding agent. It maps the whole code base, so you can see what each part does and what would break if you changed it.</p><p>At first I gave the agents written instructions, and they ignored them. Now the rules are automatic checks, and code that breaks a rule is rejected.</p></article><article class="step" data-c="now" id="no-slop-code-now"><h4>Where it is now</h4><p>It scores the health of a code base from 0 to 10 on four axes: readable, lean, modular and robust. I use it every day on my own products, including the Design Thinking Platform and no-slop-code itself.</p><p><span class="status" data-product="no-slop-code"></span></p></article><article class="step" data-c="next" id="no-slop-code-next"><h4>Where it is going</h4><p>I want to open it to other people, so that someone who cannot read code can still build real software with AI. It should work with any coding agent and any kind of software.</p></article></div>
-      </div>
-    </article>
-    </div>
-    <div class="part more">
-      <h3>More projects</h3>
-      <details class="project" id="boardgame">
-        <summary><h4>Bricks & Bribes<small>Personal</small></h4><p>A strategy video game I am taking from idea to market on my own, acting as product owner, developer and launch team at once. Players compete to build the same city: they bid for land in sealed auctions, raise buildings that earn rent, and sabotage each other with action cards, all while chasing a secret objective. I scoped it down to a free demo, built it in Unreal Engine 5.8 and released it on itch.io, to test whether players want it before investing any further.</p><span class="open"></span></summary>
-        <div class="inside">
+<li>Built the content that channel ran on, drafting customer success stories and technical explainers on the beacon technology with early OpenAI models, so the search effort had something to rank and the sales conversations had something to point at.</li></ul><p class="tools">B2B sales, CRM, SEO, LLM content</p></div>
+  </div>
+  <div popover id="story-binaglia" aria-label="f.lli Binaglia SNC">
+    <button class="x" popovertarget="story-binaglia" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>f.lli Binaglia SNC</h2>
+    <p>Accountant &amp; Clerk, Po'Bandino (PG)</p><p class="quiet">Jun 2020 to Aug 2020</p>
+    <div><ul><li>Recorded delivery notes and invoices in accounting software with high accuracy.</li>
+<li>Managed and prepared customer orders, a first exposure to the operational side of a business.</li></ul><p class="tools">Accounting software, operations</p></div>
+  </div>
+  <div popover id="story-msc" aria-label="MSc in Innovation &amp; Technology Management">
+    <button class="x" popovertarget="story-msc" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>MSc in Innovation &amp; Technology Management</h2>
+    <p>Università Cattolica, Milan</p><p class="quiet">Sep 2024 to Jul 2026</p>
+    <div><ul><li>GPA 3.96 / 4.0 (109/110 Italian scale)</li>
+<li>Economics of Innovation, Project &amp; People Management, Design Thinking &amp; Start-Up Launch, Strategies for Emerging Technologies</li></ul><p class="tools">Concurrent with the master in Agribusiness Management</p></div>
+  </div>
+  <div popover id="story-agri" aria-label="Master in Agribusiness Management">
+    <button class="x" popovertarget="story-agri" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>Master in Agribusiness Management</h2>
+    <p>Rome Business School, Rome</p><p class="quiet">Oct 2024 to Sep 2025</p>
+    <div><ul><li>GPA 3.73 / 4.0 (28/30 Italian scale)</li>
+<li>Growth Strategy, New Technologies &amp; Innovation in Agribusiness, Sustainable Agribusiness</li></ul></div>
+  </div>
+  <div popover id="story-bsc" aria-label="BSc in Business Administration">
+    <button class="x" popovertarget="story-bsc" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>BSc in Business Administration</h2>
+    <p>Università di Bologna, Bologna</p><p class="quiet">Sep 2020 to Mar 2024</p>
+    <div><ul><li>GPA 3.5 / 4.0 (96/110 Italian final grade)</li>
+<li>Macroeconomics, Corporate Finance, Corporate Strategy</li></ul></div>
+  </div>
+  <div popover id="story-design-thinking-platform" aria-label="Design Thinking Platform">
+    <button class="x" popovertarget="story-design-thinking-platform" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>Design Thinking Platform</h2>
+    <p>A visual workspace built only for innovation work.</p>
+    <h4>The problem</h4><p>Innovation is messy and risky. It is hard to research, design and change direction quickly without losing focus or spending a lot of money.</p><p>Teams also forget what they only guessed. After a few meetings a guess is treated as a fact, and the product gets built on top of it.</p>
+    <h4>How I tackle it</h4><p>It is as quick to use as Miro, but made only for innovation work. Issues, guesses, experiments and evidence each have their own type of card, and the arrows show how they are connected.</p><p>You can see where the project stands and where the opportunities are, and plan the next experiment, research activity or design demo from the board. Guesses stay marked as guesses until you test them.</p>
+    <h4>Where it is now</h4><p>The research board and the design board both work. AI agents can use them too, to find what is missing and carry on with the work.</p><p>I am the first user, and I work on it every week.</p>
+    <h4>Where it is going</h4><p>Next I want small teams to work together on the same board. After that I want to sell it to other people who work in innovation.</p>
+  </div>
+  <div popover id="story-no-slop-code" aria-label="no-slop-code">
+    <button class="x" popovertarget="story-no-slop-code" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>no-slop-code</h2>
+    <p>Keeps software built by AI at product grade.</p>
+    <h4>The problem</h4><p>AI writes software that looks good and seems to work, but the code is often sloppy. It breaks easily, it is inefficient and it is hard to scale.</p><p>So people who have an idea but cannot code get to a prototype and then get stuck.</p>
+    <h4>How I tackle it</h4><p>no-slop-code sits on top of the AI coding agent. It maps the whole code base, so you can see what each part does and what would break if you changed it.</p><p>At first I gave the agents written instructions, and they ignored them. Now the rules are automatic checks, and code that breaks a rule is rejected.</p>
+    <h4>Where it is now</h4><p>It scores the health of a code base from 0 to 10 on four axes: readable, lean, modular and robust. I use it every day on my own products, including the Design Thinking Platform and no-slop-code itself.</p>
+    <h4>Where it is going</h4><p>I want to open it to other people, so that someone who cannot read code can still build real software with AI. It should work with any coding agent and any kind of software.</p>
+  </div>
+  <div popover id="story-boardgame" aria-label="Bricks & Bribes">
+    <button class="x" popovertarget="story-boardgame" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>Bricks & Bribes</h2>
+    <small>Personal project</small>
+    <p>A strategy video game I am taking from idea to market on my own, acting as product owner, developer and launch team at once. Players compete to build the same city: they bid for land in sealed auctions, raise buildings that earn rent, and sabotage each other with action cards, all while chasing a secret objective. I scoped it down to a free demo, built it in Unreal Engine 5.8 and released it on itch.io, to test whether players want it before investing any further.</p>
+    <div class="inside">
           <div><h5>Context</h5><p>Games about the economy tend to fall into one of two traps: they simulate so much that playing turns into watching a spreadsheet, or they simplify so much that nothing in them behaves like a real market. I saw room in between, for games grounded in how markets and people actually behave but built around a challenge rather than a number to push up, and set out to find out whether players want one. The project is self-funded, so every euro waits for evidence that it will come back.</p><h5>Scope</h5><p>Take the game from an empty project to a public release, and learn whether it has an audience before spending anything on stores, marketing or a company. That meant deciding what the first version had to contain, building it, writing the launch plan, and putting the feedback loop in place that will steer what comes next.</p><p class="tools">Product Strategy, Go-to-Market, MVP Scoping, Unreal Engine 5.8, Claude Code</p></div>
           <div><h5>What I did</h5><ul><li>Defined the positioning: a light, readable economy at the core, with the depth coming from the rivalry between players, summed up in the tagline Bid · Build · Betray</li>
 <li>Scoped the first release down to what a demo has to prove: a tutorial and one complete match against bots, with multiplayer, modding and most languages deliberately held back for later</li>
@@ -231,10 +404,13 @@
 <li>Directing AI agents the way one directs a team: the quality of the brief and of the review decides the quality of the work</li>
 <li>Carrying a product end to end on my own, from positioning and scope through the build, the legal side and the launch, and seeing first-hand how a decision in one of those roles constrains all the others</li></ul></div>
         </div>
-      </details>
-      <details class="project" id="siting">
-        <summary><h4>DC Siting Intelligence Tool<small>Competition</small></h4><p>Built a tool recommending optimal European data-center sites, balancing grid load, carbon footprint, and renewable access, in a 24-hour hackathon in Munich with two teammates, against 47 competing teams. A sprint from raw grid data to a working, explainable ranking engine, under real time pressure and a real client brief.</p><span class="open"></span></summary>
-        <div class="inside">
+  </div>
+  <div popover id="story-siting" aria-label="DC Siting Intelligence Tool">
+    <button class="x" popovertarget="story-siting" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>DC Siting Intelligence Tool</h2>
+    <small>Competition project</small>
+    <p>Built a tool recommending optimal European data-center sites, balancing grid load, carbon footprint, and renewable access, in a 24-hour hackathon in Munich with two teammates, against 47 competing teams. A sprint from raw grid data to a working, explainable ranking engine, under real time pressure and a real client brief.</p>
+    <div class="inside">
           <div><h5>Context</h5><p>Energy Hack, a 24-hour hackathon in Munich hosted by TUM.ai and CDTM (Center for Digital Technology and Management), with challenge tracks sponsored by Invertix, E.ON, Enerparc Energy, and Vireo Ventures. Teamed up with Gabriele Sertorio and Lorenzo Labarile to take on Invertix's challenge: as AI's power demand strains the European grid, where should the next data center actually go?</p><h5>Scope</h5><p>Build an MVP that ranks at least three European sites for a new data center against a client's compute load, carbon budget, and cost priority: factoring in grid headroom, carbon intensity, and renewable supply mix, with results explainable to a non-technical decision-maker in under 30 seconds per query.</p><p class="tools">Python, PyPSA-Eur, Computer Vision, ONNX/CUDA, JavaScript, GIS</p></div>
           <div><h5>What I did</h5><ul><li>Assembled a European grid dataset from PyPSA-Eur, carbon-intensity data (Ember/OWID), OpenStreetMap infrastructure, and Eurostat land prices into a normalized per-node scoring pipeline</li>
 <li>Built a weighted, explainable ranking engine surfacing trade-offs across sites rather than a single black-box score</li>
@@ -246,10 +422,13 @@
 <li>GPU-accelerating a computer-vision pipeline (ONNX/CUDA) to make satellite land classification fast enough to run interactively</li>
 <li>Working inside a fast three-person team, dividing data, model, and frontend cleanly against a hard 24-hour deadline</li></ul></div>
         </div>
-      </details>
-      <details class="project" id="housing">
-        <summary><h4>Neighbor Social Network App<small>Academic</small></h4><p>Designed a start-up concept to tackle the loneliness of young professionals relocating to Milan's outskirts with no local network. Ran the full double diamond, from user research to rapid prototyping, to sharpen problem-solution fit.</p><span class="open"></span></summary>
-        <div class="inside">
+  </div>
+  <div popover id="story-housing" aria-label="Neighbor Social Network App">
+    <button class="x" popovertarget="story-housing" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>Neighbor Social Network App</h2>
+    <small>Academic project</small>
+    <p>Designed a start-up concept to tackle the loneliness of young professionals relocating to Milan's outskirts with no local network. Ran the full double diamond, from user research to rapid prototyping, to sharpen problem-solution fit.</p>
+    <div class="inside">
           <div><h5>Context</h5><p>A course project at Università Cattolica ("Design Thinking & Start-Up Launch") on housing and urban living in Milan.</p><h5>Scope</h5><p>Design and validate a start-up concept to tackle the loneliness of young professionals relocating to Milan's outskirts with no local network and no social outlet outside work. The idea: a neighbor-to-neighbor social app connecting them with neighbors living the same isolation. Deliverable was evidence of problem-solution fit, not a business plan.</p><p class="tools">Design Thinking, Double Diamond, User Research, Prototyping, Community Design, Pitch</p></div>
           <div><h5>What I did</h5><ul><li>Ran the full double diamond: broad discovery phase first, then convergence on the real problem, then ideation, then prototyping</li>
 <li>Conducted user research with young professionals newly relocated to Milan, mapping how they experienced the city, where they felt excluded, and what they actually wanted from their neighborhood</li>
@@ -262,10 +441,13 @@
 <li>The difference between the problem users report and the problem worth solving: reframing "I can't afford housing" into "I end up alone" required real research, not assumption</li>
 <li>How to push an innovation project forward with a team: aligning on a problem, managing divergence during ideation, making decisions under uncertainty</li></ul></div>
         </div>
-      </details>
-      <details class="project" id="techlab">
-        <summary><h4>Technology in Action Lab<small>Academic</small></h4><p>University course: led research on emerging technologies for two private polyclinics. Defined six solution clusters assessing feasibility, workflow impact, and adoption risks, then delivered a client-ready report to stakeholders.</p><span class="open"></span></summary>
-        <div class="inside">
+  </div>
+  <div popover id="story-techlab" aria-label="Technology in Action Lab">
+    <button class="x" popovertarget="story-techlab" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>Technology in Action Lab</h2>
+    <small>Academic project</small>
+    <p>University course: led research on emerging technologies for two private polyclinics. Defined six solution clusters assessing feasibility, workflow impact, and adoption risks, then delivered a client-ready report to stakeholders.</p>
+    <div class="inside">
           <div><h5>Context</h5><p>A university course at Università Cattolica ("Technology in Action Lab") where student teams act as technology consultants for real companies. Our client: two private polyclinics looking to understand which emerging technologies were worth investing in and how they would affect clinical and administrative workflows.</p><h5>Scope</h5><p>Conduct a structured technology assessment across the polyclinics' operations: identify relevant emerging technologies, evaluate feasibility and impact, and deliver a client-ready report with prioritized recommendations.</p><p class="tools">Tech Assessment, Research, Healthcare, Stakeholder Presentation, Consulting</p></div>
           <div><h5>What I did</h5><ul><li>Ran discovery interviews with clinical and operational staff to map pain points and workflow bottlenecks</li>
 <li>Researched emerging technologies relevant to private healthcare: AI diagnostics, patient flow automation, digital intake, remote monitoring</li>
@@ -276,10 +458,13 @@
 <li>Healthcare sector dynamics: regulatory constraints, change resistance, the gap between what technology can do and what organisations will adopt</li>
 <li>Client communication: how to present tradeoffs clearly to non-technical decision makers</li></ul></div>
         </div>
-      </details>
-      <details class="project" id="agentic">
-        <summary><h4>Design Thinking Agentic Workflows<small>Personal</small></h4><p>Investigating how autonomous, multi-step AI agents can augment design thinking processes. Uses LangGraph to orchestrate reasoning steps and Claude Code as the primary development environment.</p><span class="open"></span></summary>
-        <div class="inside">
+  </div>
+  <div popover id="story-agentic" aria-label="Design Thinking Agentic Workflows">
+    <button class="x" popovertarget="story-agentic" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>Design Thinking Agentic Workflows</h2>
+    <small>Personal project</small>
+    <p>Investigating how autonomous, multi-step AI agents can augment design thinking processes. Uses LangGraph to orchestrate reasoning steps and Claude Code as the primary development environment.</p>
+    <div class="inside">
           <div><h5>Context</h5><p>Design thinking is a structured process (empathize, define, ideate, prototype, test) but in practice it is labor-intensive and heavily dependent on facilitation quality. The question: how much of that process can autonomous AI agents handle, augment, or accelerate?</p><h5>Scope</h5><p>Build a prototype where AI agents run through the phases of a design thinking process with minimal human input: generating user personas, reframing problem statements, producing ideation outputs, and flagging assumptions that need validation.</p><p class="tools">LangGraph, Claude Code, Python, Agentic AI, Prompt Engineering</p></div>
           <div><h5>What I did</h5><ul><li>Mapped the design thinking phases to discrete agent tasks and defined handoff points between them</li>
 <li>Used LangGraph to orchestrate multi-step reasoning chains across agents with shared memory</li>
@@ -291,10 +476,13 @@
 <li>LangGraph as an orchestration layer: state management, conditional branching, error handling</li>
 <li>The limits of automation in human-centered processes, and what that implies for where AI tools add the most value</li></ul></div>
         </div>
-      </details>
-      <details class="project" id="hydroponic">
-        <summary><h4>Home Hydroponic Farm<small>Personal</small></h4><p>Designed, built, and actively monitor a home hydroponic growing system, covering structural design, pump timing, and nutrient tracking. A systems engineering project pursued entirely outside any formal context.</p><span class="open"></span></summary>
-        <div class="inside">
+  </div>
+  <div popover id="story-hydroponic" aria-label="Home Hydroponic Farm">
+    <button class="x" popovertarget="story-hydroponic" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>Home Hydroponic Farm</h2>
+    <small>Personal project</small>
+    <p>Designed, built, and actively monitor a home hydroponic growing system, covering structural design, pump timing, and nutrient tracking. A systems engineering project pursued entirely outside any formal context.</p>
+    <div class="inside">
           <div><h5>Context</h5><p>Agritech and agricultural innovation are my main area of passion. Before identifying where the gaps are, I wanted to understand hydroponic systems from the inside, not through papers or case studies, but by actually running one and hitting the problems firsthand.</p><h5>Scope</h5><p>Design and build a functioning vertical hydroponic setup at home, two distinct systems in parallel, and instrument them with environmental sensors to collect real growing data.</p><p class="tools">Hydroponics, Arduino, Agritech, System Design, Sensors, DWC</p></div>
           <div><h5>What I did</h5><ul><li>Built a 3-floor rack system insulated with a grow tent and grow lights, using DWC (Deep Water Culture) trays for the growing medium</li>
 <li>Built a second system in parallel: a 3D printed hydroponic tower, to compare vertical tower dynamics against the flat DWC approach</li>
@@ -307,10 +495,13 @@
 <li>Arduino-based sensor integration: translating physical measurements into actionable data</li>
 <li>How to run a self-directed technical project through failure iterations without losing direction</li></ul></div>
         </div>
-      </details>
-      <details class="project" id="finance">
-        <summary><h4>Personal Finance Tracker<small>Personal</small></h4><p>A personal investment portfolio tracker developed in Python with a PostgreSQL backend. Motivated by the gap between available tools and individual analytical needs, and a structured opportunity to develop database modelling skills.</p><span class="open"></span></summary>
-        <div class="inside">
+  </div>
+  <div popover id="story-finance" aria-label="Personal Finance Tracker">
+    <button class="x" popovertarget="story-finance" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>Personal Finance Tracker</h2>
+    <small>Personal project</small>
+    <p>A personal investment portfolio tracker developed in Python with a PostgreSQL backend. Motivated by the gap between available tools and individual analytical needs, and a structured opportunity to develop database modelling skills.</p>
+    <div class="inside">
           <div><h5>Context</h5><p>Available portfolio tracking tools were either too simple (no custom metrics) or too complex and generic (built for institutional use). The gap was a clean tool that tracked exactly the things I cared about: asset allocation, return attribution, position history.</p><h5>Scope</h5><p>A personal investment portfolio tracker built in Python with a PostgreSQL backend. Designed to ingest transaction history, compute portfolio metrics, and surface the data in a queryable format, structured around my own analytical needs rather than a generic feature set.</p><p class="tools">Python, PostgreSQL, SQL, Data Modelling</p></div>
           <div><h5>What I did</h5><ul><li>Designed the database schema from scratch: tables for positions, transactions, assets, and historical prices</li>
 <li>Wrote Python scripts to ingest and clean transaction data from broker exports</li>
@@ -321,20 +512,9 @@
 <li>Python data pipelines: ingestion, transformation, validation</li>
 <li>The value of building tools for yourself: the spec is always honest, and the feedback loop is immediate</li></ul></div>
         </div>
-      </details>
-    </div>
-  </section>
-  <section class="part" id="skills">
-    <h2>Skills</h2>
-    <dl class="table">
-      <dt>Business and strategy</dt><dd>Consulting delivery, project management, Design Thinking, Lean Startup, corporate strategy, SEO &amp; digital marketing</dd>
-      <dt>Technical</dt><dd>Python, JavaScript, HTML / CSS, SQL / PostgreSQL, LangGraph, Git</dd>
-      <dt>Tools and platforms</dt><dd>Claude Code, Microsoft Office Suite, Semrush (SEO), CRM systems, accounting software</dd>
-      <dt>Working with people</dt><dd>Stakeholder management, client communication, cross-functional teamwork, rapid learning, attention to detail, problem framing</dd>
-      <dt>Languages</dt><dd>Italian (mother tongue), English C1, German B1, Spanish B2</dd>
-    </dl>
-  </section>
-  <section class="part next" id="next">
+  </div>
+  <div popover id="story-next" aria-label="What I want to build">
+    <button class="x" popovertarget="story-next" popovertargetaction="hide" aria-label="Close">×</button>
     <h2>What I want to build</h2>
     <p class="say">I want to build ventures, and take ideas from a concept to something real. For me that includes the go-to-market, the business plan and the growth strategy, and also deciding what gets built and doing the design research for it. I want to do this work hands-on.</p>
     <div class="thirds">
@@ -342,40 +522,263 @@
       <div><h3>Where business and build overlap</h3><p>Venture building, product management and innovation analysis, where you need to understand the technology as well as the market, and the job is to move between the two.</p></div>
       <div><h3>Innovation &amp; R&amp;D management</h3><p>Projects inside a corporate innovation unit or R&amp;D function: running feasibility studies, managing the pipeline from idea to prototype, translating technical outputs into business plans and decisions.</p></div>
     </div>
-  </section>
-  </main>
-  <footer id="contact">
-    <h2>Get in touch</h2>
-    <p>If you are working on something innovative, write to me. I would be glad to talk.</p>
-    <a class="mail" href="mailto:tommaz.inv@gmail.com">tommaz.inv@gmail.com</a>
-    <p class="links"><a href="https://www.linkedin.com/in/tommaso-mazieri-926283213/">LinkedIn</a><a href="https://github.com/tommasomazieri">GitHub</a></p>
-    <small>© 2026 Tommaso Mazieri. Built with <a href="https://claude.ai/code">Claude Code</a>, because AI-native is the new full-stack.</small>
-  </footer>
+  </div>
   <script>
-    // Whatever crosses the middle of the window is what the reader is on.
-    const follow = (selector, onReach) => {
-      const watch = new IntersectionObserver((seen) => {
-        for (const { isIntersecting, target } of seen) if (isIntersecting) onReach(target);
-      }, { rootMargin: '-50% 0px -49% 0px' });
-      document.querySelectorAll(selector).forEach((part) => watch.observe(part));
-    };
-    follow('.step', (step) => { step.closest('.story').dataset.c = step.dataset.c; });
-    follow('.beat', (beat) => beat.classList.add('on'));
-    follow('#hero, main > section, footer', (section) => {
-      document.querySelectorAll('nav div a').forEach((link) => {
-        if (link.hash === '#' + section.id) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
-    });
+// One swarm of dots tells the whole story. Every caption names a shape in `shapes`;
+// scrolling from one caption to the next moves each dot from its place in one shape to its place in the other.
+const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $$ = (q, from = document) => [...from.querySelectorAll(q)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (v) => v * v * (3 - 2 * v);
+const N = 440, TAU = Math.PI * 2, INK = 0, ACCENT = 1, SIGNAL = 2;
+let seed = 7;
+const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const [R1, R2, R3] = [0, 0, 0].map(() => Array.from({ length: N }, random));
+const frac = (v) => v - Math.floor(v);
+const packed = (k, n, radius) => { const r = radius * Math.sqrt((k + .5) / n), a = k * 2.39996; return [Math.cos(a) * r, Math.sin(a) * r]; };
 
-    // status.json is written by update-status.py; without it the line stays empty.
-    const day = (iso) => new Date(iso + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    fetch('status.json').then((answer) => answer.json()).then((all) => {
-      document.querySelectorAll('[data-product]').forEach((line) => {
-        const { commits, first, last } = all[line.dataset.product];
-        line.innerHTML = '<b>' + commits.toLocaleString('en-GB') + '</b> changes made since ' + day(first) + '. Last one on ' + day(last) + '.';
-      });
-    }).catch(() => {});
+// A shape gets a dot's number, the box to fill, the seconds and how far its caption is (0 to 1).
+// It answers [x, y, radius, opacity, colour]. `lines` and `labels` are drawn with it; `flows` marks dots that run off one side and return on the other.
+const shapes = {};
+shapes.off = { dot: (i, b) => [b.x + R1[i] * b.w, b.y + R2[i] * b.h, 1, 0, INK] };
+shapes.cloud = { dot(i, b, t) {
+  const r = Math.pow(R2[i], .6), a = R1[i] * TAU + t * (.04 + R3[i] * .05);
+  return [b.cx + Math.cos(a) * r * b.w * .54 + Math.sin(t * .5 + i) * 6, b.cy + Math.sin(a) * r * b.h * .56 + Math.cos(t * .4 + i * 2) * 6, (1.4 + R3[i] * 3.6) * b.u, .3 + R1[i] * .6, i % 6 === 0 ? SIGNAL : INK];
+} };
+
+const drivers = [0, 1, 2, 3].map((d) => [.47, .13 + d * .247]);
+const leaves = Array.from({ length: 12 }, (_, l) => [.93, (l + .5) / 12]);
+const treeDot = (i, b) => {
+  const [node, k, n, size, driver] = i < 80 ? [[.09, .5], i, 80, 46, -1]
+    : i < 248 ? [drivers[(i - 80) % 4], (i - 80) >> 2, 42, 27, (i - 80) % 4]
+    : [leaves[(i - 248) % 12], Math.floor((i - 248) / 12), 16, 13, Math.floor(((i - 248) % 12) / 3)];
+  const [dx, dy] = packed(k, n, size * b.u);
+  return [b.x + node[0] * b.w + dx, b.y + node[1] * b.h + dy, 2.5 * b.u, driver];
+};
+const treeLines = (b, look) => [
+  ...drivers.map((d, k) => [[.09, .5], d, k]), ...leaves.map((l, k) => [drivers[Math.floor(k / 3)], l, Math.floor(k / 3)]),
+].map(([p, q, k]) => ({ from: [b.x + p[0] * b.w, b.y + p[1] * b.h], to: [b.x + q[0] * b.w, b.y + q[1] * b.h], bend: true, ...look(k) }));
+shapes.tree = {
+  dot(i, b) { const [x, y, r, driver] = treeDot(i, b); return [x, y, r, .9, driver < 0 ? SIGNAL : INK]; },
+  lines: (b) => treeLines(b, () => ({ alpha: .3 })),
+};
+shapes.test = {
+  dot(i, b) { const [x, y, r, driver] = treeDot(i, b); return [x, y, driver === 1 ? r * 1.15 : r, driver === 1 ? 1 : driver < 0 ? .85 : .14, driver === 1 ? ACCENT : INK]; },
+  lines: (b) => treeLines(b, (k) => (k === 1 ? { alpha: .9, colour: ACCENT, width: 2 } : { alpha: .08 })),
+};
+
+const windowDot = (i, b) => {
+  const w = Math.min(b.w, b.h * 1.45), h = w / 1.45, x = b.cx - w / 2, y = b.cy - h / 2, at = (px, py, r, a, c) => [x + px * w, y + py * h, r * b.u, a, c];
+  if (i < 180) { let d = (i / 180) * 2 * (w + h); if (d < w) return [x + d, y, 2.2 * b.u, .9, INK]; d -= w; if (d < h) return [x + w, y + d, 2.2 * b.u, .9, INK]; d -= h; if (d < w) return [x + w - d, y + h, 2.2 * b.u, .9, INK]; return [x, y + h - (d - w), 2.2 * b.u, .9, INK]; }
+  if (i < 220) return at((i - 180) / 40, .13, 1.6, .5, INK);
+  if (i < 223) return at(.04 + (i - 220) * .035, .065, 4, .9, INK);
+  if (i < 313) { const k = i - 223, row = Math.floor(k / 15), len = [15, 11, 14, 9, 13, 10][row]; return at(.07 + (k % 15) * .021, .25 + row * .12, 2.4, k % 15 < len ? .75 : 0, INK); }
+  const k = i - 313, col = k % 12, up = Math.floor(k / 12), tall = [3, 4, 4, 5, 6, 5, 7, 8, 7, 9, 10, 11][col];
+  return at(.47 + col * .041, .88 - up * .058, 3.6, up < tall ? 1 : 0, ACCENT);
+};
+shapes.window = { dot: windowDot };
+shapes.grow = { dot(i, b, t, p) { const [sx, sy] = packed(i, N, 46 * b.u), w = windowDot(i, b), g = ease(clamp((p - .08 - R1[i] * .14) / .24)); return [b.cx + sx + (w[0] - b.cx - sx) * g, b.cy + sy + (w[1] - b.cy - sy) * g, 2.4 * b.u + (w[2] - 2.4 * b.u) * g, .9 + (w[3] - .9) * g, ACCENT]; } };
+
+shapes.loop = {
+  dot(i, b, t) {
+    const a = frac(i / N + t * .025), turn = a * TAU - TAU * .375, r = b.s * .33 + (R1[i] - .5) * b.s * (.17 - .12 * a);
+    return [b.cx + Math.cos(turn) * r, b.cy + Math.sin(turn) * r, (1.6 + R2[i] * 2.6) * b.u, .92, a < .27 ? SIGNAL : a < .72 ? INK : ACCENT];
+  },
+  labels(b) { const x = b.s * .3, y = b.s * .43; return [['1  Find the issue', -1, -1], ['2  Break it down', 1, -1], ['3  Build the fix', 1, 1], ['4  Check the numbers', -1, 1]].map(([text, sx, sy]) => ({ text, x: b.cx + sx * x, y: b.cy + sy * y })).concat({ text: 'Client account', x: b.cx, y: b.cy, strong: true }); },
+};
+shapes.team = {
+  dot(i, b, t) {
+    if (i < 320) { const [x, y] = packed(i, 320, b.s * .36); return [b.x + b.w * .36 + x, b.cy + y, 2.6 * b.u, .28, INK]; }
+    const [x, y] = packed(i - 320, 120, b.s * .14), s = Math.sin(t * .9) * 4;
+    return [b.x + b.w * .84 + x * (1 + s * .012), b.cy - b.h * .1 + y + s, 3 * b.u, 1, ACCENT];
+  },
+  labels: (b) => [{ text: 'Almedia', x: b.x + b.w * .36, y: b.cy, strong: true, plate: true }, { text: 'My team', x: b.x + b.w * .84, y: b.cy - b.h * .1 + b.s * .14 + 26, colour: ACCENT, strong: true }],
+};
+shapes.tools = {
+  dot(i, b, t, p) {
+    const ticket = i % 10, col = ticket < 2 ? 0 : ticket < 5 ? 1 : 2, card = ticket - [0, 2, 5][col], k = Math.floor(i / 10), cw = b.w / 3, g = ease(clamp((p - .1 - R3[i] * .14) / .24));
+    const x = b.x + col * cw + cw * (.1 + (k % 11) * .08), y = b.y + b.h * (.14 + card * .17) + Math.floor(k / 11) * b.h * .032;
+    const mx = b.cx + (R1[i] - .5) * b.w, my = b.cy + (R2[i] - .5) * b.h;
+    return [mx + (x - mx) * g, my + (y - my) * g, 2.7 * b.u, .92, [SIGNAL, INK, ACCENT][col]];
+  },
+  labels: (b, t, p) => ['Found', 'Fixing', 'Checked'].map((text, c) => ({ text, x: b.x + (b.w / 3) * (c + .5), y: b.y + b.h * .05, strong: true, alpha: clamp((p - .4) * 6) })),
+};
+
+const LANES = 11, PLM = 7;
+const lane = (fixed) => ({
+  flows: true,
+  dot(i, b, t) {
+    const l = i % LANES, broken = !fixed && l === PLM, y0 = b.y + b.h * ((l + .5) / LANES);
+    if (broken) { const k = Math.floor(i / LANES); return [b.x + b.w * (.02 + (k / 40) * .34) + (R1[i] - .5) * 10, y0 + (R2[i] - .5) * 16 * b.u + Math.sin(t * 3 + i) * 1.5, 3 * b.u, .95, SIGNAL]; }
+    const q = frac(Math.floor(i / LANES) / 40 + R1[i] * .015 + t * .035), pull = ease(clamp((q - .55) / .4));
+    return [b.x + q * b.w * .94, y0 + (b.cy - y0) * pull, 2.8 * b.u, Math.min(1, q * 14, (1 - q) * 14) * (l === PLM ? 1 : fixed ? .4 : .75), l === PLM ? ACCENT : INK];
+  },
+  lines: (b) => (fixed ? [] : [{ from: [b.x + b.w * .39, b.y + b.h * (PLM + .2) / LANES], to: [b.x + b.w * .39, b.y + b.h * (PLM + .8) / LANES], colour: SIGNAL, alpha: 1, width: 3 }]),
+  labels: (b) => [{ text: fixed ? 'PLM, moving again' : 'PLM, failed twice', x: b.x + b.w * (fixed ? .3 : .41), y: b.y + b.h * (PLM + .5) / LANES, align: fixed ? 'center' : 'left', colour: fixed ? ACCENT : SIGNAL, strong: true, plate: true }],
+});
+shapes.lanes = lane(false);
+shapes.lanesFixed = lane(true);
+shapes.days = {
+  dot(i, b, t, p) {
+    const d = i % 5, k = Math.floor(i / 5), cw = b.w / 5, drop = d > 1 ? ease(clamp((p - .18 - R1[i] * .12) / .2)) : 0;
+    return [b.x + d * cw + cw * (.14 + (k % 8) * .1), b.y + b.h * (.86 - Math.floor(k / 8) * .068) + drop * b.h * .18, 3.4 * b.u, .95 - drop * .87, d > 1 ? INK : ACCENT];
+  },
+  labels: (b, t, p) => [1, 2, 3, 4, 5].map((d) => ({ text: 'Day ' + d, x: b.x + (b.w / 5) * (d - .5), y: b.y + b.h * .96, alpha: d > 2 ? 1 - clamp((p - .18) * 4) * .75 : 1, strong: d < 3 })),
+};
+shapes.hundred = { dot(i, b, t, p) {
+  const k = i % 100, front = i < 100, gap = Math.min(b.w, b.h) / 10, yes = [4, 17, 23, 38, 41, 56, 62, 79, 85, 90].includes(k), lit = yes ? clamp((p - .1 - (k / 100) * .25) / .06) : 0;
+  return [b.cx + ((k % 10) - 4.5) * gap, b.cy + (Math.floor(k / 10) - 4.5) * gap, gap * (.2 + lit * .14), front ? (yes && lit ? 1 : .3) : 0, lit ? ACCENT : INK];
+} };
+shapes.inbound = {
+  flows: true,
+  dot(i, b, t) {
+    if (i < 90) { const [x, y] = packed(i, 90, 44 * b.u); return [b.cx + x, b.cy + y, 3 * b.u, 1, ACCENT]; }
+    const q = frac(R1[i] + t * .05), a = (Math.floor(R2[i] * 14) / 14) * TAU + (1 - q) * .9, r = 50 * b.u + (1 - q) * (b.s * .5 - 40 * b.u);
+    return [b.cx + Math.cos(a) * r, b.cy + Math.sin(a) * r, 2.5 * b.u, Math.min(1, q * 5, (1 - q) * 12) * .8, INK];
+  },
+};
+
+const cols = 26;
+shapes.grid = { dot(i, b) { const rows = Math.ceil(N / cols); return [b.x + ((i % cols) + .5) * b.w / cols, b.y + (Math.floor(i / cols) + .5) * b.h / rows, 1.3, .3, INK]; } };
+
+const parts = 34, spots = Array.from({ length: parts }, () => [.04 + random() * .92, .04 + random() * .92]);
+const mess = Array.from({ length: 78 }, () => [Math.floor(random() * parts), Math.floor(random() * parts)]);
+const hubs = [[.5, .5], [.17, .2], [.83, .2], [.17, .8], [.83, .8]];
+const tidy = Array.from({ length: parts }, (_, k) => { if (k < 5) return hubs[k]; const h = 1 + (k % 4), a = (Math.floor((k - 5) / 4) / 7.3) * TAU + h; return [hubs[h][0] + Math.cos(a) * .145, hubs[h][1] + Math.sin(a) * .175]; });
+const wires = Array.from({ length: parts - 1 }, (_, k) => [k + 1, k < 4 ? 0 : 1 + ((k + 1) % 4)]);
+const net = (place, colour, links, look, size = 13) => ({
+  dot(i, b, t) { const k = i % parts, [x, y] = packed(Math.floor(i / parts), 13, (k < 5 ? 1.55 : 1) * size * b.u), [a, c] = colour(k); return [b.x + place[k][0] * b.w + x, b.y + place[k][1] * b.h + y, 3 * b.u * (k < 5 ? 1.3 : 1), a, c]; },
+  lines: (b) => links.map(([p, q]) => ({ from: [b.x + place[p][0] * b.w, b.y + place[p][1] * b.h], to: [b.x + place[q][0] * b.w, b.y + place[q][1] * b.h], ...look(p, q) })),
+});
+shapes.tangle = net(spots, (k) => [.95, k % 3 === 0 ? SIGNAL : INK], mess, (p) => ({ alpha: p % 3 === 0 ? .6 : .28, colour: p % 3 === 0 ? SIGNAL : INK }));
+shapes.map = net(tidy, (k) => [.95, k < 5 ? ACCENT : INK], wires, () => ({ alpha: .35 }));
+const touched = (k) => k === 2 || (k > 4 && 1 + (k % 4) === 2);
+shapes.ripple = net(tidy, (k) => (k === 2 ? [1, SIGNAL] : touched(k) || k === 0 ? [1, SIGNAL] : [.18, INK]), wires, (p, q) => (touched(p) || p === 2 ? { alpha: .9, colour: SIGNAL, width: 2 } : { alpha: .1 }));
+shapes.ripple.labels = (b) => [{ text: 'One change here', x: b.x + hubs[2][0] * b.w, y: b.y + b.h * .47, strong: true, colour: SIGNAL }];
+shapes.gate = {
+  flows: true,
+  dot(i, b, t) {
+    const y = b.y + b.h * (.12 + ((i % 13) / 12) * .8), q = frac(R1[i] + t * .06), bad = i % 4 === 0;
+    if (!bad) return [b.x + q * b.w, y, 2.9 * b.u, Math.min(1, q * 12, (1 - q) * 12) * .9, q > .56 ? ACCENT : INK];
+    const back = Math.max(0, q - .54);
+    return [b.x + (Math.min(q, .54) - back * .5) * b.w, y + back * b.h * .5 * (R2[i] + .2), 3.6 * b.u, Math.min(1, q * 12) * clamp(1 - back / .4), SIGNAL];
+  },
+  lines: (b) => [{ from: [b.x + b.w * .56, b.y + b.h * .07], to: [b.x + b.w * .56, b.y + b.h * .97], alpha: 1, width: 4 }],
+  labels: (b) => [{ text: 'Rules', x: b.x + b.w * .56, y: b.y + b.h * .02, strong: true }],
+};
+
+const canvas = document.getElementById('dots'), pen = canvas.getContext('2d');
+const now = Array.from({ length: N }, () => null);
+let beats = [], vw = 0, vh = 0, paint = [], font = '';
+
+function measure() {
+  vw = root.clientWidth; vh = $$('.stage')[0].offsetHeight;
+  const sharp = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = vw * sharp; canvas.height = innerHeight * sharp; pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+  font = (vw < 860 ? 13 : 17) + 'px Geist, system-ui, sans-serif';
+  beats = $$('.cap, .flat, footer').map((el) => {
+    const scene = el.closest('.scene'), top = (scene || el).getBoundingClientRect().top + scrollY;
+    if (!scene) return { el, start: top - vh * .5, end: top + el.offsetHeight - vh * .5, shape: shapes.off, box: beats.box };
+    const caps = $$('.cap', scene), at = caps.indexOf(el), v = scene.querySelector('.viz'), x = v.offsetLeft, y = v.offsetTop, w = v.offsetWidth, h = v.offsetHeight;
+    return { el, scene, at, last: at === caps.length - 1, start: top + at * vh * .9, end: top + (at + 1) * vh * .9, shape: shapes[el.dataset.shape], box: { x, y, w, h, cx: x + w / 2, cy: y + h / 2, s: Math.min(w, h * 1.05), u: clamp(Math.min(w, h * 1.2) / 560, .58, 1.35) } };
+  });
+  beats.forEach((beat, k) => { beat.box ||= (beats[k - 1] || beats[k + 1]).box; });
+}
+function readTheme() {
+  const style = getComputedStyle(root);
+  paint = ['--ink', '--accent', '--signal', '--bg'].map((name) => { const hex = style.getPropertyValue(name).trim().slice(1); return (hex.length === 3 ? [...hex].map((c) => c + c) : hex.match(/../g)).map((c) => parseInt(c, 16)); });
+}
+const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+
+function drawExtras(beat, t, p, weight) {
+  if (weight <= 0) return;
+  for (const { from, to, alpha = 1, colour = INK, width = 1.25, bend } of beat.shape.lines?.(beat.box, t, p) || []) {
+    pen.strokeStyle = rgba(paint[colour], alpha * weight); pen.lineWidth = width; pen.beginPath(); pen.moveTo(...from);
+    if (bend) { const mx = (from[0] + to[0]) / 2; pen.bezierCurveTo(mx, from[1], mx, to[1], ...to); } else pen.lineTo(...to);
+    pen.stroke();
+  }
+}
+function drawLabels(beat, t, p, weight) {
+  if (weight <= 0) return;
+  for (const { text, x, y, align = 'center', colour = INK, alpha = 1, strong, plate } of beat.shape.labels?.(beat.box, t, p) || []) {
+    pen.font = (strong ? '600 ' : '500 ') + font; pen.textAlign = align; pen.textBaseline = 'middle';
+    if (plate) { const w = pen.measureText(text).width + 20, left = align === 'center' ? x - w / 2 : x - 10; pen.fillStyle = rgba(paint[3], weight); pen.beginPath(); pen.roundRect(left, y - 15, w, 30, 6); pen.fill(); }
+    pen.fillStyle = rgba(paint[colour], alpha * weight); pen.fillText(text, x, y);
+  }
+}
+
+let before = 0;
+function frame(ms) {
+  requestAnimationFrame(frame);
+  const t = calm ? 0 : ms / 1000, y = scrollY, follow = calm || !before ? 1 : 1 - Math.exp(-Math.min(.1, t - before) * 10);
+  before = t || 1;
+  let k = beats.findIndex((beat) => y < beat.end - vh * .2);
+  if (k < 0) k = beats.length - 1;
+  // Past the middle of a move the next beat is found by its own start.
+  if (k > 0 && y < beats[k].start + vh * .15) k -= 1;
+  const a = beats[k], b = beats[k + 1] || a, from = a.end - vh * .2, move = b === a ? 0 : clamp((y - from) / (b.start + vh * .15 - from));
+  const part = (beat) => clamp((y - beat.start) / (beat.end - beat.start)), pa = part(a), pb = part(b);
+  pen.clearRect(0, 0, vw, innerHeight);
+  drawExtras(a, t, pa, 1 - move * 2.5); drawExtras(b, t, pb, move * 2.5 - 1.5);
+  for (let i = 0; i < N; i++) {
+    const at = ease(clamp(move * 1.5 - R1[i] * .5)), p = at < 1 ? a.shape.dot(i, a.box, t, pa) : null, q = at > 0 ? b.shape.dot(i, b.box, t, pb) : p, o = p || q;
+    const mix = (n) => o[n] + (q[n] - o[n]) * at, c1 = paint[o[4]], c2 = paint[q[4]];
+    const goal = [mix(0), mix(1), mix(2), mix(3), ...[0, 1, 2].map((n) => c1[n] + (c2[n] - c1[n]) * at)];
+    const d = now[i] ||= goal, jump = (at === 0 ? a : at === 1 ? b : {}).shape?.flows && Math.abs(goal[0] - d[0]) + Math.abs(goal[1] - d[1]) > a.box.s * .3;
+    for (let n = 0; n < 7; n++) d[n] = jump ? goal[n] : d[n] + (goal[n] - d[n]) * follow;
+    if (d[3] < .01) continue;
+    pen.fillStyle = rgba(d.slice(4), d[3]); pen.beginPath(); pen.arc(d[0], d[1], Math.max(.3, d[2]), 0, TAU); pen.fill();
+  }
+  drawLabels(a, t, pa, 1 - move * 2.5); drawLabels(b, t, pb, move * 2.5 - 1.5);
+
+  bar.style.transform = `scaleX(${y / (root.scrollHeight - innerHeight)})`;
+  for (const beat of beats) {
+    if (!beat.scene) continue;
+    const enter = beat.at ? clamp((y - beat.start + vh * .04) / (vh * .14)) : 1, leave = beat.last ? 1 : clamp((beat.end - vh * .04 - y) / (vh * .12)), shown = Math.min(enter, leave);
+    if (beat.shown === shown) continue;
+    beat.shown = shown;
+    Object.assign(beat.el.style, { opacity: shown, visibility: shown ? '' : 'hidden' });
+    beat.el.style.setProperty('--shift', calm ? '0px' : (enter < 1 ? (1 - enter) * 30 : (leave - 1) * 30) + 'px');
+    if (shown > .5) {
+      beat.el.closest('.stage').dataset.b = beat.at;
+      $$('.pin a', beat.scene).forEach((link) => link.toggleAttribute('aria-current', link.dataset.step === beat.el.dataset.step));
+    }
+  }
+}
+const bar = document.querySelector('nav i');
+new ResizeObserver(measure).observe(document.body);
+addEventListener('resize', measure);
+measure(); readTheme(); requestAnimationFrame(frame);
+
+$$('.pin a').forEach((link) => link.addEventListener('click', (event) => {
+  event.preventDefault();
+  const beat = beats.find((one) => one.scene === link.closest('.scene') && one.el.dataset.step === link.dataset.step);
+  scrollTo({ top: beat.start + vh * .3 });
+}));
+document.getElementById('theme').addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  readTheme();
+});
+
+const links = $$('nav div a');
+const spy = new IntersectionObserver((seen) => {
+  for (const { isIntersecting, target } of seen) if (isIntersecting) links.forEach((link) => {
+    const here = link.hash === '#' + target.dataset.nav;
+    link.toggleAttribute('aria-current', here);
+    if (here && link.parentNode.scrollWidth > link.parentNode.clientWidth) link.parentNode.scrollTo({ left: link.offsetLeft - 60 });
+  });
+}, { rootMargin: '-50% 0px -49% 0px' });
+$$('[data-nav]').forEach((part) => spy.observe(part));
+const arrive = new IntersectionObserver((seen) => seen.forEach(({ isIntersecting, target }) => isIntersecting && target.classList.add('in')), { threshold: .25 });
+$$('.line').forEach((part) => arrive.observe(part));
+
+// status.json is written by update-status.py; without it the line stays empty.
+const day = (iso) => new Date(iso + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+fetch('status.json').then((answer) => answer.json()).then((all) => $$('[data-product]').forEach((line) => {
+  const { commits, first, last } = all[line.dataset.product];
+  line.innerHTML = '<b>' + commits.toLocaleString('en-GB') + ' changes</b> since ' + day(first) + '. Last one on ' + day(last) + '.';
+})).catch(() => {});
   </script>
 </body>
 </html>
