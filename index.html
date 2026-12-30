@@ -7,12 +7,12 @@
   <meta name="description" content="Tommaso Mazieri is a venture builder in Berlin. He takes a messy problem, breaks it down, tests the answer and builds what holds up.">
   <meta property="og:title" content="Tommaso Mazieri, venture builder">
   <meta property="og:description" content="I take a messy problem, break it down, test the answer and build what holds up.">
-  <meta property="og:image" content="https://portfolio-one-orcin-67.vercel.app/img/design-thinking-platform.webp">
+  <meta property="og:image" content="https://portfolio-one-orcin-67.vercel.app/img/design-thinking-platform-2.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%231d5bb8'/%3E%3C/svg%3E">
-  <noscript><style>.scene{height:auto}.stage{position:static;height:auto;padding:80px 24px}.cap{position:static;width:auto;transform:none;margin-bottom:48px}.viz,#theme{display:none}</style></noscript>
+  <noscript><style>.scene{height:auto}.stage{position:static;height:auto;padding:80px 24px}.cap{position:static;width:auto;transform:none;margin-bottom:48px}.viz,#theme{display:none}.product .viz{display:block;position:static;container-type:normal}.shot{position:static;display:block;width:100%;margin:0 0 24px;opacity:1;transform:none!important}</style></noscript>
   <script>
     // Before the first paint, so the page never flashes the wrong theme.
     let theme; try { theme = localStorage.getItem('theme'); } catch {}
@@ -68,29 +68,12 @@ nav i{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--a
 .pin li a[aria-current]{border-color:var(--accent);color:var(--ink);font-weight:500}
 .product .viz{top:21%}
 
-.card{position:absolute;width:35%;left:var(--x);top:var(--y);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(8px,1vw,16px);font-size:clamp(11.5px,1.12vw,17px);line-height:1.3;font-weight:500;box-shadow:0 8px 24px rgb(10 20 40/.08);transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1),border-color .4s}
-.card i{display:block;font-style:normal;font-size:.86em;font-weight:600;color:var(--soft);margin-bottom:.35em}
-.card.guess{border-style:dashed;border-color:var(--soft)}
-.card .yes{display:none}
-.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:opacity .5s}
-.wires path{fill:none;stroke:var(--soft);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.6}
-.echo i{color:var(--signal)}
-.echo.last{border:2px solid var(--signal)}
-[data-b="0"] .spread,[data-b="0"] .wires,[data-b="3"] .card,[data-b="3"] .wires{opacity:0}
-[data-b="0"] .spread{transform:scale(.8)}
-[data-b="0"] .a{--x:0%!important;--y:4%!important}
-.stage:not([data-b="0"]) .echo{opacity:0;--x:2%!important;--y:37%!important}
-[data-b="2"] .a,[data-b="4"] .a{border:2px solid var(--accent)}
-[data-b="2"] .a .yes,[data-b="4"] .a .yes{display:inline;color:var(--accent)}[data-b="2"] .a .no,[data-b="4"] .a .no{display:none}
-[data-b="2"] .proof,[data-b="4"] .proof{stroke:var(--accent);stroke-width:3;opacity:1}
-[data-b="2"] .b,[data-b="2"] .e{opacity:.35}
-.shot{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%) scale(.92);opacity:0;transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1);border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgb(5 10 20/.28)}
-.shot img{display:block;width:100%;height:auto}
-#design-thinking-platform [data-b="3"] .shot,#no-slop-code [data-b="5"] .shot{opacity:1;transform:translateY(-50%)}
-.hand{position:absolute;opacity:0;transition:opacity .4s;display:flex;font-size:14px;font-weight:500;animation:roam 7s ease-in-out infinite alternate}
-.hand svg{width:18px;height:18px;fill:var(--c)}.hand span{background:var(--c);color:var(--on);border-radius:5px;padding:2px 8px;margin:12px 0 0 -2px;white-space:nowrap}
-[data-b="4"] .hand{opacity:1}
-@keyframes roam{33%{transform:translate(50px,-28px)}66%{transform:translate(-20px,34px)}to{transform:translate(36px,18px)}}
+.product .viz{container-type:size}
+@media(min-width:861px){.product .viz{left:39%;top:18%;bottom:6%}.product .cap{width:29%}.product .cap h3{font-size:clamp(30px,3.5vw,60px)}}
+.product .viz p{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:14px;color:var(--soft)}
+.shot{position:absolute;inset:0 0 30px;margin:auto;width:min(100%,(100cqh - 30px)*4/3);height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 24px 60px rgb(5 10 20/.25);opacity:0;transform:translateY(-5%) scale(.94);transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1)}
+[data-b="0"] .shot:nth-child(1)~.shot,[data-b="1"] .shot:nth-child(2)~.shot,[data-b="2"] .shot:nth-child(3)~.shot,[data-b="3"] .shot:nth-child(4)~.shot,[data-b="4"] .shot:nth-child(5)~.shot,[data-b="5"] .shot:nth-child(6)~.shot,[data-b="6"] .shot:nth-child(7)~.shot{transform:translateY(28%)}
+[data-b="0"] .shot:nth-child(1),[data-b="1"] .shot:nth-child(2),[data-b="2"] .shot:nth-child(3),[data-b="3"] .shot:nth-child(4),[data-b="4"] .shot:nth-child(5),[data-b="5"] .shot:nth-child(6),[data-b="6"] .shot:nth-child(7){opacity:1;transform:none}
 
 .flat{background:var(--bg);padding:clamp(80px,13vh,150px) var(--gut)}
 .flat>h2{font-size:clamp(36px,4.6vw,76px);max-width:16ch;margin-bottom:clamp(32px,5vh,60px)}
@@ -148,7 +131,6 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
  .pin{display:block;top:calc(var(--nav) + 8px)}.pin h3{font-size:19px}.pin ol{width:auto;margin-top:10px}.pin li a{font-size:13px;padding-top:4px}
  .product .viz{top:calc(var(--nav) + 100px);bottom:43%}.product .cap{top:60%}
  .hero .cap:first-child{top:50%}.hero .viz{bottom:55%}
- .card{border-radius:8px}
  #next .viz{bottom:61%}#next .cap{top:42%}.want{gap:8px}
  .tile,.more .tile,.more .tile:nth-child(-n+4){grid-column:span 6;min-height:0}.tile .art{margin-bottom:8px}.more .tile .art{height:120px}
  .about .tiles .tile{flex-basis:140px;padding:18px;min-height:0}.about .tiles .art{height:80px}
@@ -233,25 +215,41 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
   <section class="scene product" id="design-thinking-platform" data-nav="projects" style="--n:5">
     <div class="stage" data-b="0">
       <header class="pin"><h3>Design Thinking Platform</h3><ol><li><a href="#" data-step="problem">Problem</a></li><li><a href="#" data-step="approach">Approach</a></li><li><a href="#" data-step="now">Now</a></li><li><a href="#" data-step="next">Next</a></li></ol></header>
-      <article class="cap" data-shape="grid" data-step="problem"><p class="step">The problem</p><h3>A guess gets repeated until it becomes a “fact”.</h3><p>Then a product gets built on it.</p></article>
-      <article class="cap" data-shape="grid" data-step="approach"><p class="step">How I tackle it</p><h3>Put everything on one board.</h3><p>As quick as Miro, but made only for innovation.</p></article>
-      <article class="cap" data-shape="grid" data-step="approach"><p class="step">How I tackle it</p><h3>A guess stays a guess until you test it.</h3></article>
-      <article class="cap" data-shape="grid" data-step="now"><p class="step">Where it is now</p><h3>It works, and I use it myself.</h3><p>AI agents work on the same boards.</p><p class="status" data-product="design-thinking-platform"></p><button class="btn" popovertarget="story-design-thinking-platform">Full story</button></article>
-      <article class="cap" data-shape="grid" data-step="next"><p class="step">Where it is going</p><h3>Small teams first. Then I want to sell it.</h3></article>
-      <div class="viz" aria-hidden="true"><svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M19 46L50 10"/><path d="M82 46L50 10"/><path class="proof" d="M19 84L19 46"/><path d="M82 84L82 46"/></svg><div class="card spread b" style="--x:32.5%;--y:0%"><i>Issue</i>Homes stay empty for years</div><div class="card spread guess c" style="--x:64%;--y:37%"><i>Guess</i>Owners live in another city</div><div class="card spread d" style="--x:2%;--y:75%"><i>Experiment</i>Offer a rent guarantee to 40 owners</div><div class="card spread e" style="--x:64%;--y:75%"><i>Persona</i>Carla, owner from afar</div><div class="card guess a" style="--x:2%;--y:37%"><i><span class="no">Guess</span><span class="yes">✓ Tested</span></i>Owners fear tenants who do not pay</div><div class="card echo" style="--x:21%;--y:27%"><i>Repeated</i>Owners fear tenants who do not pay</div><div class="card echo" style="--x:43%;--y:50%"><i>Repeated again</i>Owners fear tenants who do not pay</div><div class="card echo last" style="--x:65%;--y:73%"><i>“Fact”</i>Owners fear tenants who do not pay</div><div class="shot"><img src="img/design-thinking-platform.webp" width="2160" height="1350" loading="lazy" alt=""></div><div class="hand" style="left:38%;top:26%;--c:var(--accent);animation-delay:0s"><svg viewBox="0 0 18 18"><path d="M1 1l15 6-7 2-3 7z"/></svg><span>You</span></div><div class="hand" style="left:42%;top:60%;--c:var(--signal);animation-delay:-3s"><svg viewBox="0 0 18 18"><path d="M1 1l15 6-7 2-3 7z"/></svg><span>Teammate</span></div><div class="hand" style="left:44%;top:88%;--c:var(--accent);animation-delay:-5s"><svg viewBox="0 0 18 18"><path d="M1 1l15 6-7 2-3 7z"/></svg><span>Teammate</span></div></div>
+      <article class="cap" data-shape="off" data-step="problem"><p class="step">The problem</p><h3>A guess gets repeated until it becomes a “fact”.</h3><p>Then a product gets built on it.</p></article>
+      <article class="cap" data-shape="off" data-step="approach"><p class="step">How I tackle it</p><h3>Put everything on one board.</h3><p>As quick as Miro, but made only for innovation.</p></article>
+      <article class="cap" data-shape="off" data-step="approach"><p class="step">How I tackle it</p><h3>A guess stays a guess until you test it.</h3></article>
+      <article class="cap" data-shape="off" data-step="now"><p class="step">Where it is now</p><h3>It works, and I use it myself.</h3><p>AI agents work on the same boards.</p><p class="status" data-product="design-thinking-platform"></p><button class="btn" popovertarget="story-design-thinking-platform">Full story</button></article>
+      <article class="cap" data-shape="off" data-step="next"><p class="step">Where it is going</p><h3>Small teams first. Then I want to sell it.</h3></article>
+      <div class="viz">
+        <img class="shot" src="img/design-thinking-platform-1.webp" width="1440" height="1080" loading="lazy" alt="A hypothesis card marked untested, with a score of 0">
+        <img class="shot" src="img/design-thinking-platform-2.webp" width="1440" height="1080" loading="lazy" alt="The whole board: problem, guesses, experiments and a persona, linked to each other">
+        <img class="shot" src="img/design-thinking-platform-3.webp" width="1440" height="1080" loading="lazy" alt="Experiments sorted by backlog, planned and running, each tied to the guess it tests">
+        <img class="shot" src="img/design-thinking-platform-4.webp" width="1440" height="1080" loading="lazy" alt="The database behind the boards, with every kind of card">
+        <img class="shot" src="img/design-thinking-platform-5.webp" width="1440" height="1080" loading="lazy" alt="The projects page, where each project has its own board">
+        <p>The real app, with demo content.</p>
+      </div>
     </div>
   </section>
   <section class="scene product" id="no-slop-code" data-nav="projects" style="--n:7">
     <div class="stage" data-b="0">
       <header class="pin"><h3>no-slop-code</h3><ol><li><a href="#" data-step="problem">Problem</a></li><li><a href="#" data-step="approach">Approach</a></li><li><a href="#" data-step="now">Now</a></li><li><a href="#" data-step="next">Next</a></li></ol></header>
-      <article class="cap" data-shape="window" data-step="problem"><p class="step">The problem</p><h3>AI writes software that looks good.</h3></article>
-      <article class="cap" data-shape="tangle" data-step="problem"><p class="step">The problem</p><h3>Underneath, it is a mess.</h3><p>It breaks easily and it hardly scales.</p></article>
-      <article class="cap" data-shape="map" data-step="approach"><p class="step">How I tackle it</p><h3>See the whole code on one map.</h3></article>
-      <article class="cap" data-shape="ripple" data-step="approach"><p class="step">How I tackle it</p><h3>Know what a change will break.</h3></article>
-      <article class="cap" data-shape="gate" data-step="approach"><p class="step">How I tackle it</p><h3>Code that breaks a rule is rejected.</h3><p>Agents ignored my written instructions, so I made them automatic checks.</p></article>
-      <article class="cap" data-shape="grid" data-step="now"><p class="step">Where it is now</p><h3>A health score from 0 to 10.</h3><p>I use it every day on my own products.</p><p class="status" data-product="no-slop-code"></p><button class="btn" popovertarget="story-no-slop-code">Full story</button></article>
-      <article class="cap" data-shape="grow" data-step="next"><p class="step">Where it is going</p><h3>Real software from people who cannot code.</h3></article>
-      <div class="viz" aria-hidden="true"><div class="shot"><img src="img/no-slop-code-health.webp" width="2160" height="1350" loading="lazy" alt=""></div></div>
+      <article class="cap" data-shape="off" data-step="problem"><p class="step">The problem</p><h3>AI writes software that looks good.</h3></article>
+      <article class="cap" data-shape="off" data-step="problem"><p class="step">The problem</p><h3>Underneath, it is a mess.</h3><p>It breaks easily and it hardly scales.</p></article>
+      <article class="cap" data-shape="off" data-step="approach"><p class="step">How I tackle it</p><h3>See the whole code on one map.</h3></article>
+      <article class="cap" data-shape="off" data-step="approach"><p class="step">How I tackle it</p><h3>Know what a change will break.</h3></article>
+      <article class="cap" data-shape="off" data-step="approach"><p class="step">How I tackle it</p><h3>Code that breaks a rule is rejected.</h3><p>Agents ignored my written instructions, so I made them automatic checks.</p></article>
+      <article class="cap" data-shape="off" data-step="now"><p class="step">Where it is now</p><h3>A health score from 0 to 10.</h3><p>I use it every day on my own products.</p><p class="status" data-product="no-slop-code"></p><button class="btn" popovertarget="story-no-slop-code">Full story</button></article>
+      <article class="cap" data-shape="off" data-step="next"><p class="step">Where it is going</p><h3>Real software from people who cannot code.</h3></article>
+      <div class="viz">
+        <img class="shot" src="img/no-slop-code-1.webp" width="1440" height="1080" loading="lazy" alt="A code base listed by folder, with size, lines and files">
+        <img class="shot" src="img/no-slop-code-2.webp" width="1440" height="1080" loading="lazy" alt="What costs the code points: units too long, unused code, code written twice">
+        <img class="shot" src="img/no-slop-code-3.webp" width="1440" height="1080" loading="lazy" alt="A map of the code, with every part and its links">
+        <img class="shot" src="img/no-slop-code-4.webp" width="1440" height="1080" loading="lazy" alt="One part picked on the map, with the 118 pieces that use it">
+        <img class="shot" src="img/no-slop-code-5.webp" width="1440" height="1080" loading="lazy" alt="The rules, red where the code breaks them">
+        <img class="shot" src="img/no-slop-code-6.webp" width="1440" height="1080" loading="lazy" alt="The health score, 6.7 out of 10">
+        <img class="shot" src="img/no-slop-code-7.webp" width="1440" height="1080" loading="lazy" alt="A change asked for in plain words">
+        <p>The real app, with demo content.</p>
+      </div>
     </div>
   </section>
   <section class="flat more" id="more" data-nav="projects">
@@ -621,35 +619,6 @@ shapes.inbound = {
     const q = frac(R1[i] + t * .05), a = (Math.floor(R2[i] * 14) / 14) * TAU + (1 - q) * .9, r = 50 * b.u + (1 - q) * (b.s * .5 - 40 * b.u);
     return [b.cx + Math.cos(a) * r, b.cy + Math.sin(a) * r, 2.5 * b.u, Math.min(1, q * 5, (1 - q) * 12) * .8, INK];
   },
-};
-
-const cols = 26;
-shapes.grid = { dot(i, b) { const rows = Math.ceil(N / cols); return [b.x + ((i % cols) + .5) * b.w / cols, b.y + (Math.floor(i / cols) + .5) * b.h / rows, 1.3, .3, INK]; } };
-
-const parts = 34, spots = Array.from({ length: parts }, () => [.04 + random() * .92, .04 + random() * .92]);
-const mess = Array.from({ length: 78 }, () => [Math.floor(random() * parts), Math.floor(random() * parts)]);
-const hubs = [[.5, .5], [.17, .2], [.83, .2], [.17, .8], [.83, .8]];
-const tidy = Array.from({ length: parts }, (_, k) => { if (k < 5) return hubs[k]; const h = 1 + (k % 4), a = (Math.floor((k - 5) / 4) / 7.3) * TAU + h; return [hubs[h][0] + Math.cos(a) * .145, hubs[h][1] + Math.sin(a) * .175]; });
-const wires = Array.from({ length: parts - 1 }, (_, k) => [k + 1, k < 4 ? 0 : 1 + ((k + 1) % 4)]);
-const net = (place, colour, links, look, size = 13) => ({
-  dot(i, b, t) { const k = i % parts, [x, y] = packed(Math.floor(i / parts), 13, (k < 5 ? 1.55 : 1) * size * b.u), [a, c] = colour(k); return [b.x + place[k][0] * b.w + x, b.y + place[k][1] * b.h + y, 3 * b.u * (k < 5 ? 1.3 : 1), a, c]; },
-  lines: (b) => links.map(([p, q]) => ({ from: [b.x + place[p][0] * b.w, b.y + place[p][1] * b.h], to: [b.x + place[q][0] * b.w, b.y + place[q][1] * b.h], ...look(p, q) })),
-});
-shapes.tangle = net(spots, (k) => [.95, k % 3 === 0 ? SIGNAL : INK], mess, (p) => ({ alpha: p % 3 === 0 ? .6 : .28, colour: p % 3 === 0 ? SIGNAL : INK }));
-shapes.map = net(tidy, (k) => [.95, k < 5 ? ACCENT : INK], wires, () => ({ alpha: .35 }));
-const touched = (k) => k === 2 || (k > 4 && 1 + (k % 4) === 2);
-shapes.ripple = net(tidy, (k) => (k === 2 ? [1, SIGNAL] : touched(k) || k === 0 ? [1, SIGNAL] : [.18, INK]), wires, (p, q) => (touched(p) || p === 2 ? { alpha: .9, colour: SIGNAL, width: 2 } : { alpha: .1 }));
-shapes.ripple.labels = (b) => [{ text: 'One change here', x: b.x + hubs[2][0] * b.w, y: b.y + b.h * .47, strong: true, colour: SIGNAL }];
-shapes.gate = {
-  flows: true,
-  dot(i, b, t) {
-    const y = b.y + b.h * (.12 + ((i % 13) / 12) * .8), q = frac(R1[i] + t * .06), bad = i % 4 === 0;
-    if (!bad) return [b.x + q * b.w, y, 2.9 * b.u, Math.min(1, q * 12, (1 - q) * 12) * .9, q > .56 ? ACCENT : INK];
-    const back = Math.max(0, q - .54);
-    return [b.x + (Math.min(q, .54) - back * .5) * b.w, y + back * b.h * .5 * (R2[i] + .2), 3.6 * b.u, Math.min(1, q * 12) * clamp(1 - back / .4), SIGNAL];
-  },
-  lines: (b) => [{ from: [b.x + b.w * .56, b.y + b.h * .07], to: [b.x + b.w * .56, b.y + b.h * .97], alpha: 1, width: 4 }],
-  labels: (b) => [{ text: 'Rules', x: b.x + b.w * .56, y: b.y + b.h * .02, strong: true }],
 };
 
 const canvas = document.getElementById('dots'), pen = canvas.getContext('2d');
