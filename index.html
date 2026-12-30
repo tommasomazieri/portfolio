@@ -101,7 +101,7 @@ nav i{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--a
 .tile .art{margin-bottom:auto;width:100%;height:120px;padding-bottom:16px}
 .art{display:block;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .art .h{stroke:var(--accent)}.art .f{fill:var(--accent);stroke:none}.art .g{stroke:var(--line)}.art .k{fill:var(--ink);stroke:none}
-.about .tiles{grid-template-columns:repeat(12,1fr)}.about .tile{grid-column:span 3}.about .wide{grid-column:span 8}.about .wide+.tile{grid-column:span 4}
+.about .tiles{display:flex;flex-wrap:wrap}.about .tiles .tile{flex:1 1 200px;min-height:210px;padding:20px}.about .tiles .art{height:96px}.about .wide{min-height:0;padding:clamp(24px,3vw,40px)}.sub{font-size:clamp(24px,2.2vw,34px);margin:clamp(40px,6vh,64px) 0 20px}
 .wide{background:var(--strong);color:var(--onstrong);border-color:var(--strong);justify-content:flex-end}
 .wide h3{font-size:clamp(26px,2.7vw,42px);line-height:1.1}.wide p{color:inherit;opacity:.75;font-size:18px}
 button.tile{width:100%;transition:transform .25s,border-color .25s}button.tile:hover{transform:translateY(-4px);border-color:var(--accent)}
@@ -132,10 +132,12 @@ footer h2{font-size:clamp(40px,6vw,96px);letter-spacing:-.035em}
 footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 26px;text-underline-offset:.18em;text-decoration-thickness:2px}
 .links{display:flex;gap:24px;margin-bottom:90px}footer small{font-size:14px;opacity:.7}
 
-[popover]{margin:auto;width:min(760px,calc(100vw - 24px));max-height:min(86vh,900px);overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:clamp(24px,4vw,48px);overscroll-behavior:contain}
+[popover]{margin:auto;width:min(760px,calc(100vw - 24px));max-height:min(86vh,900px);overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:0 var(--pad) var(--pad);--pad:clamp(22px,4vw,48px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 [popover]::backdrop{background:rgb(5 9 15/.6)}
-[popover] .x{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);text-align:center;font-size:20px;line-height:1}
-[popover] h2{font-size:32px;margin-bottom:20px;padding-right:50px}[popover] h3,[popover] h4,[popover] h5{font-size:18px;line-height:1.3;letter-spacing:-.01em;margin:22px 0 6px;font-weight:600}
+[popover] header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 calc(var(--pad)*-1) 22px;padding:18px var(--pad);background:var(--panel);border-bottom:1px solid var(--line)}
+[popover] .x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);text-align:center;font-size:20px;line-height:1}[popover] .x:hover{border-color:var(--ink)}
+[popover] h2{font-size:clamp(23px,2.6vw,30px)}[popover] h3.group{font-size:24px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+[popover] h3,[popover] h4,[popover] h5{font-size:18px;line-height:1.3;letter-spacing:-.01em;margin:22px 0 6px;font-weight:600}
 [popover] p,[popover] li{font-size:16.5px;line-height:1.6;max-width:68ch}[popover] p+p{margin-top:12px}[popover] ul,[popover] ol{padding-left:20px;display:grid;gap:8px}[popover] .quiet+ul,[popover] .say+ol{margin-top:18px}[popover] small{display:block;color:var(--soft);font-size:15px;font-weight:400}[popover] .tools,[popover] .quiet{color:var(--soft);margin-top:10px}
 
 @media(max-width:860px){
@@ -148,9 +150,8 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
  .hero .cap:first-child{top:50%}.hero .viz{bottom:55%}
  .card{border-radius:8px}
  #next .viz{bottom:61%}#next .cap{top:42%}.want{gap:8px}
- .about .tile:last-child{grid-column:1/-1!important}
  .tile,.more .tile,.more .tile:nth-child(-n+4){grid-column:span 6;min-height:0}.tile .art{margin-bottom:8px}.more .tile .art{height:120px}
- .about .tile,.about .wide+.tile{grid-column:span 6;padding:18px}.about .wide{grid-column:1/-1;padding:24px}.about .tile .art{height:84px}
+ .about .tiles .tile{flex-basis:140px;padding:18px;min-height:0}.about .tiles .art{height:80px}
  .skills,.langs{grid-template-columns:1fr}.langs{grid-template-columns:1fr 1fr}
  .years span:first-child{visibility:hidden}.bar small{font-size:14px}
  .years{font-size:12px}
@@ -180,13 +181,14 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
   </section>
   <section class="flat about" id="about" data-nav="about">
     <h2>I learn by building things.</h2>
+    <div class="tile wide"><p>Right now</p><h3>Growth Manager at Almedia by day. Two software products of my own after work.</h3></div>
+    <h3 class="sub">Interests and hobbies</h3>
     <div class="tiles">
-      <div class="tile wide"><p>Right now</p><h3>Growth Manager at Almedia by day. Two software products of my own after work.</h3></div>
       <div class="tile"><svg class="art" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="" d="M30 18l19 11v22l-19 11-19-11v-22z"/><path class="h" d="M68 18l19 11v22l-19 11-19-11v-22z"/><path class="" d="M106 18l19 11v22l-19 11-19-11v-22z"/><path class="" d="M49 51l19 11v22l-19 11-19-11v-22z"/><path class="" d="M87 51l19 11v22l-19 11-19-11v-22z"/><circle class="f" cx="68" cy="40" r="7"/></svg><h3>Strategy games</h3><p>Boardgames and videogames.</p></div>
       <div class="tile"><svg class="art" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M8 12h92a8 8 0 018 8v36a8 8 0 01-8 8H42L24 82V64H8z"/><path class="h" d="M126 40h58a8 8 0 018 8v32a8 8 0 01-8 8h-8v16l-16-16H94a8 8 0 01-8-8v-4"/><path d="M26 32h56M26 46h36"/></svg><h3>Languages</h3><p>Four so far.</p></div>
       <div class="tile"><svg class="art" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M4 108h150M78 108V48"/><path class="h" d="M78 62C78 34 56 22 28 22c0 28 18 42 50 40zM78 48c0-24 18-38 46-38 0 26-16 40-46 38z"/></svg><h3>Agricultural innovation</h3><p>Where I think the next revolution starts.</p></div>
       <div class="tile"><svg class="art" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M42 26L10 60l32 34M118 26l32 34-32 34"/><path class="h" d="M94 18L66 102"/></svg><h3>Technology</h3><p>How things work, and where they break.</p></div>
-      <div class="tile"><svg class="art" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M30 14L52 6l28 34 28-34 22 8M52 6l-34 18v84M108 6l34 18v84M80 40L52 72M80 40l28 32"/><path class="h" stroke-width="3" d="M34 76h92M34 88h92M76 88l-14 26M84 88l14 26"/><rect class="f" x="70" y="73" width="20" height="18" rx="5"/></svg><h3>Judo</h3><p>On pause for now.</p></div>
+      <div class="tile"><svg class="art" viewBox="0 0 200 120" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M10 40h56M10 58h56M114 40h56M114 58h56M76 66l-24 38 16 8 22-44M104 66l24 38-16 8-22-44"/><rect class="h" stroke-width="3" x="66" y="33" width="48" height="33" rx="7"/></svg><h3>Judo</h3><p>On pause for now.</p></div>
     </div>
     <button class="btn" popovertarget="story-about">More about me</button>
   </section>
@@ -272,7 +274,7 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
       <div><h3>Technical</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>HTML / CSS</li><li>SQL / PostgreSQL</li><li>LangGraph</li><li>Git</li></ul></div>
       <div><h3>Tools and platforms</h3><ul class="chips"><li>Claude Code</li><li>Microsoft Office Suite</li><li>Semrush (SEO)</li><li>CRM systems</li><li>Accounting software</li></ul></div>
       <div><h3>Working with people</h3><ul class="chips"><li>Stakeholder management</li><li>Client communication</li><li>Cross-functional teamwork</li><li>Rapid learning</li><li>Attention to detail</li><li>Problem framing</li></ul></div>
-      <div class="langs"><h3>Languages</h3><div><p>Italian<span>Native</span></p><i aria-hidden="true"><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u class=on></u></i></div><div><p>English<span>C1</span></p><i aria-hidden="true"><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u></u></i></div><div><p>Spanish<span>B2</span></p><i aria-hidden="true"><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u></u><u></u></i></div><div><p>German<span>B1</span></p><i aria-hidden="true"><u class=on></u><u class=on></u><u class=on></u><u></u><u></u><u></u></i></div></div>
+      <div class="langs"><h3>Languages</h3><div><p>Italian<span>Native</span></p><i aria-hidden="true"><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u class=on></u></i></div><div><p>English<span>C1</span></p><i aria-hidden="true"><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u></u></i></div><div><p>Spanish<span>B2</span></p><i aria-hidden="true"><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u></u><u></u></i></div><div><p>German<span>B2</span></p><i aria-hidden="true"><u class=on></u><u class=on></u><u class=on></u><u class=on></u><u></u><u></u></i></div></div>
     </div>
   </section>
   <section class="scene " id="next" data-nav="next" style="--n:1">
@@ -289,25 +291,24 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
     <small>© 2026 Tommaso Mazieri. Built with <a href="https://claude.ai/code">Claude Code</a>, because AI-native is the new full-stack.</small>
   </footer>
   <div popover id="story-about" aria-label="About me">
-    <button class="x" popovertarget="story-about" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>About me</h2>
+    <header><h2>About me</h2><button class="x" popovertarget="story-about" popovertargetaction="hide" aria-label="Close">×</button></header>
     <p>I learn by building things. When I get curious about something, whether it is a piece of software, a market or a physical system, I read a bit and then start making something with it. That is how I end up understanding it.</p>
     <p>I studied business administration in Bologna. Then I did two master's degrees at the same time, one in innovation and technology management in Milan and one in agribusiness in Rome, because I wanted to know both the business side and the technology side.</p>
     <p>At PwC in Milan I helped coordinate the eleven workstreams of a large automotive IT program. One of them had already failed twice. A colleague and I took it over and got it moving again.</p>
     <p>Now I am a Growth Manager at Almedia, a very innovative startup in Berlin. I run client accounts the way you would run a product, and I own their KPIs. When an account has a problem, I work out what is causing it, fix that, and check the numbers to see if it worked. My team is small and very autonomous, a bit like a startup inside the startup, and we are building our own account management system. I also build the tools I need for my own accounts, to keep track of their issues and make the daily work more efficient.</p>
     <p>In my own time I am building two software products, the Design Thinking Platform and no-slop-code. I also made a strategy video game, Bricks &amp; Bribes, which has a free demo on itch.io. I have also tried out AI agents for design thinking, and I built a hydroponic farm at home to see how growing food that way really works.</p>
     <p>I think the people who help innovation most are the ones who can do both the strategy and the technical work.</p>
+    <h3 class="group">Interests and hobbies</h3>
     <div class="interests">
       <div><h4>Strategy games</h4><p>Boardgames and videogames, the same systems thinking, at lower stakes.</p></div>
       <div><h4>Judo</h4><p>Currently on pause, looking to get back on the mat.</p></div>
-      <div><h4>Language learning</h4><p>Italian native, English C1, German B1, Spanish B2. The process of acquiring a language is interesting in itself.</p></div>
+      <div><h4>Language learning</h4><p>Italian native, English C1, German B2, Spanish B2. The process of acquiring a language is interesting in itself.</p></div>
       <div><h4>Tech &amp; entrepreneurship</h4><p>Building things, understanding how they work, finding where they break.</p></div>
       <div><h4>Agricultural innovation</h4><p>Agriculture triggered the industrial revolution. I think it's where the next one starts.</p></div>
     </div>
   </div>
   <div popover id="story-almedia" aria-label="Almedia">
-    <button class="x" popovertarget="story-almedia" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>Almedia</h2>
+    <header><h2>Almedia</h2><button class="x" popovertarget="story-almedia" popovertargetaction="hide" aria-label="Close">×</button></header>
     <p>Growth Manager, Berlin</p><p class="quiet">Nov 2026 to today</p>
     <div>
         <p class="say">I run client accounts the way you would run a product. I follow a scientific method and build the tools I need along the way.</p>
@@ -324,52 +325,45 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
       </div>
   </div>
   <div popover id="story-pwc" aria-label="PwC Italy, Advisory">
-    <button class="x" popovertarget="story-pwc" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>PwC Italy, Advisory</h2>
+    <header><h2>PwC Italy, Advisory</h2><button class="x" popovertarget="story-pwc" popovertargetaction="hide" aria-label="Close">×</button></header>
     <p>Junior Business &amp; Technology Consultant Intern, Milan</p><p class="quiet">Dec 2025 to Feb 2026</p>
     <div><ul><li>Sat at the coordination point for 11 cross-functional workstreams spanning SAP, PLM and MES on a large scale automotive IT program, running meeting governance, the risk and issue log, and the status reporting that fed steering.</li>
 <li>Picked with one peer to take over the PLM workstream after two failed implementation attempts, becoming the direct line between the client and the software provider and getting the workstream moving again.</li>
 <li>Cut meeting minute turnaround by roughly 60%, from about a week to two days, by introducing an LLM-assisted drafting workflow that left the client review cycle intact.</li></ul><p class="tools">Consulting, stakeholder management, SAP / PLM / MES, LLM-assisted workflows</p></div>
   </div>
   <div popover id="story-beecoms" aria-label="BeeComs / White Wall srl">
-    <button class="x" popovertarget="story-beecoms" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>BeeComs / White Wall srl</h2>
+    <header><h2>BeeComs / White Wall srl</h2><button class="x" popovertarget="story-beecoms" popovertargetaction="hide" aria-label="Close">×</button></header>
     <p>Sales Intern, Bologna</p><p class="quiet">Oct 2023 to Feb 2024</p>
     <div><ul><li>Carried the outbound motion for an IoT beacon product, 100+ cold contacts a day by phone and LinkedIn into B2B accounts, holding a 10% reply rate on first contact and opening conversations with management-level buyers, with the pipeline built and worked in the company CRM.</li>
 <li>Opened the company's first inbound channel. On a zero marketing budget and unprompted, proposed and launched its first organic search effort, standing up tracking and keyword research (Google Analytics, SEMrush) and taking the site from no organic presence at all to a live, measured channel reaching B2B buyers.</li>
 <li>Built the content that channel ran on, drafting customer success stories and technical explainers on the beacon technology with early OpenAI models, so the search effort had something to rank and the sales conversations had something to point at.</li></ul><p class="tools">B2B sales, CRM, SEO, LLM content</p></div>
   </div>
   <div popover id="story-binaglia" aria-label="f.lli Binaglia SNC">
-    <button class="x" popovertarget="story-binaglia" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>f.lli Binaglia SNC</h2>
+    <header><h2>f.lli Binaglia SNC</h2><button class="x" popovertarget="story-binaglia" popovertargetaction="hide" aria-label="Close">×</button></header>
     <p>Accountant &amp; Clerk, Po'Bandino (PG)</p><p class="quiet">Jun 2020 to Aug 2020</p>
     <div><ul><li>Recorded delivery notes and invoices in accounting software with high accuracy.</li>
 <li>Managed and prepared customer orders, a first exposure to the operational side of a business.</li></ul><p class="tools">Accounting software, operations</p></div>
   </div>
   <div popover id="story-msc" aria-label="MSc in Innovation &amp; Technology Management">
-    <button class="x" popovertarget="story-msc" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>MSc in Innovation &amp; Technology Management</h2>
+    <header><h2>MSc in Innovation &amp; Technology Management</h2><button class="x" popovertarget="story-msc" popovertargetaction="hide" aria-label="Close">×</button></header>
     <p>Università Cattolica, Milan</p><p class="quiet">Sep 2024 to Jul 2026</p>
     <div><ul><li>GPA 3.96 / 4.0 (109/110 Italian scale)</li>
 <li>Economics of Innovation, Project &amp; People Management, Design Thinking &amp; Start-Up Launch, Strategies for Emerging Technologies</li></ul><p class="tools">Concurrent with the master in Agribusiness Management</p></div>
   </div>
   <div popover id="story-agri" aria-label="Master in Agribusiness Management">
-    <button class="x" popovertarget="story-agri" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>Master in Agribusiness Management</h2>
+    <header><h2>Master in Agribusiness Management</h2><button class="x" popovertarget="story-agri" popovertargetaction="hide" aria-label="Close">×</button></header>
     <p>Rome Business School, Rome</p><p class="quiet">Oct 2024 to Sep 2025</p>
     <div><ul><li>GPA 3.73 / 4.0 (28/30 Italian scale)</li>
 <li>Growth Strategy, New Technologies &amp; Innovation in Agribusiness, Sustainable Agribusiness</li></ul></div>
   </div>
   <div popover id="story-bsc" aria-label="BSc in Business Administration">
-    <button class="x" popovertarget="story-bsc" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>BSc in Business Administration</h2>
+    <header><h2>BSc in Business Administration</h2><button class="x" popovertarget="story-bsc" popovertargetaction="hide" aria-label="Close">×</button></header>
     <p>Università di Bologna, Bologna</p><p class="quiet">Sep 2020 to Mar 2024</p>
     <div><ul><li>GPA 3.5 / 4.0 (96/110 Italian final grade)</li>
 <li>Macroeconomics, Corporate Finance, Corporate Strategy</li></ul></div>
   </div>
   <div popover id="story-design-thinking-platform" aria-label="Design Thinking Platform">
-    <button class="x" popovertarget="story-design-thinking-platform" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>Design Thinking Platform</h2>
+    <header><h2>Design Thinking Platform</h2><button class="x" popovertarget="story-design-thinking-platform" popovertargetaction="hide" aria-label="Close">×</button></header>
     <p>A visual workspace built only for innovation work.</p>
     <h4>The problem</h4><p>Innovation is messy and risky. It is hard to research, design and change direction quickly without losing focus or spending a lot of money.</p><p>Teams also forget what they only guessed. After a few meetings a guess is treated as a fact, and the product gets built on top of it.</p>
     <h4>How I tackle it</h4><p>It is as quick to use as Miro, but made only for innovation work. Issues, guesses, experiments and evidence each have their own type of card, and the arrows show how they are connected.</p><p>You can see where the project stands and where the opportunities are, and plan the next experiment, research activity or design demo from the board. Guesses stay marked as guesses until you test them.</p>
@@ -377,8 +371,7 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
     <h4>Where it is going</h4><p>Next I want small teams to work together on the same board. After that I want to sell it to other people who work in innovation.</p>
   </div>
   <div popover id="story-no-slop-code" aria-label="no-slop-code">
-    <button class="x" popovertarget="story-no-slop-code" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>no-slop-code</h2>
+    <header><h2>no-slop-code</h2><button class="x" popovertarget="story-no-slop-code" popovertargetaction="hide" aria-label="Close">×</button></header>
     <p>Keeps software built by AI at product grade.</p>
     <h4>The problem</h4><p>AI writes software that looks good and seems to work, but the code is often sloppy. It breaks easily, it is inefficient and it is hard to scale.</p><p>So people who have an idea but cannot code get to a prototype and then get stuck.</p>
     <h4>How I tackle it</h4><p>no-slop-code sits on top of the AI coding agent. It maps the whole code base, so you can see what each part does and what would break if you changed it.</p><p>At first I gave the agents written instructions, and they ignored them. Now the rules are automatic checks, and code that breaks a rule is rejected.</p>
@@ -386,8 +379,7 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
     <h4>Where it is going</h4><p>I want to open it to other people, so that someone who cannot read code can still build real software with AI. It should work with any coding agent and any kind of software.</p>
   </div>
   <div popover id="story-boardgame" aria-label="Bricks & Bribes">
-    <button class="x" popovertarget="story-boardgame" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>Bricks & Bribes</h2>
+    <header><h2>Bricks & Bribes</h2><button class="x" popovertarget="story-boardgame" popovertargetaction="hide" aria-label="Close">×</button></header>
     <small>Personal project</small>
     <p>A strategy video game I am taking from idea to market on my own, acting as product owner, developer and launch team at once. Players compete to build the same city: they bid for land in sealed auctions, raise buildings that earn rent, and sabotage each other with action cards, all while chasing a secret objective. I scoped it down to a free demo, built it in Unreal Engine 5.8 and released it on itch.io, to test whether players want it before investing any further.</p>
     <div class="inside">
@@ -406,8 +398,7 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
         </div>
   </div>
   <div popover id="story-siting" aria-label="DC Siting Intelligence Tool">
-    <button class="x" popovertarget="story-siting" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>DC Siting Intelligence Tool</h2>
+    <header><h2>DC Siting Intelligence Tool</h2><button class="x" popovertarget="story-siting" popovertargetaction="hide" aria-label="Close">×</button></header>
     <small>Competition project</small>
     <p>Built a tool recommending optimal European data-center sites, balancing grid load, carbon footprint, and renewable access, in a 24-hour hackathon in Munich with two teammates, against 47 competing teams. A sprint from raw grid data to a working, explainable ranking engine, under real time pressure and a real client brief.</p>
     <div class="inside">
@@ -424,8 +415,7 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
         </div>
   </div>
   <div popover id="story-housing" aria-label="Neighbor Social Network App">
-    <button class="x" popovertarget="story-housing" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>Neighbor Social Network App</h2>
+    <header><h2>Neighbor Social Network App</h2><button class="x" popovertarget="story-housing" popovertargetaction="hide" aria-label="Close">×</button></header>
     <small>Academic project</small>
     <p>Designed a start-up concept to tackle the loneliness of young professionals relocating to Milan's outskirts with no local network. Ran the full double diamond, from user research to rapid prototyping, to sharpen problem-solution fit.</p>
     <div class="inside">
@@ -443,8 +433,7 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
         </div>
   </div>
   <div popover id="story-techlab" aria-label="Technology in Action Lab">
-    <button class="x" popovertarget="story-techlab" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>Technology in Action Lab</h2>
+    <header><h2>Technology in Action Lab</h2><button class="x" popovertarget="story-techlab" popovertargetaction="hide" aria-label="Close">×</button></header>
     <small>Academic project</small>
     <p>University course: led research on emerging technologies for two private polyclinics. Defined six solution clusters assessing feasibility, workflow impact, and adoption risks, then delivered a client-ready report to stakeholders.</p>
     <div class="inside">
@@ -460,8 +449,7 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
         </div>
   </div>
   <div popover id="story-agentic" aria-label="Design Thinking Agentic Workflows">
-    <button class="x" popovertarget="story-agentic" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>Design Thinking Agentic Workflows</h2>
+    <header><h2>Design Thinking Agentic Workflows</h2><button class="x" popovertarget="story-agentic" popovertargetaction="hide" aria-label="Close">×</button></header>
     <small>Personal project</small>
     <p>Investigating how autonomous, multi-step AI agents can augment design thinking processes. Uses LangGraph to orchestrate reasoning steps and Claude Code as the primary development environment.</p>
     <div class="inside">
@@ -478,8 +466,7 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
         </div>
   </div>
   <div popover id="story-hydroponic" aria-label="Home Hydroponic Farm">
-    <button class="x" popovertarget="story-hydroponic" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>Home Hydroponic Farm</h2>
+    <header><h2>Home Hydroponic Farm</h2><button class="x" popovertarget="story-hydroponic" popovertargetaction="hide" aria-label="Close">×</button></header>
     <small>Personal project</small>
     <p>Designed, built, and actively monitor a home hydroponic growing system, covering structural design, pump timing, and nutrient tracking. A systems engineering project pursued entirely outside any formal context.</p>
     <div class="inside">
@@ -497,8 +484,7 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
         </div>
   </div>
   <div popover id="story-finance" aria-label="Personal Finance Tracker">
-    <button class="x" popovertarget="story-finance" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>Personal Finance Tracker</h2>
+    <header><h2>Personal Finance Tracker</h2><button class="x" popovertarget="story-finance" popovertargetaction="hide" aria-label="Close">×</button></header>
     <small>Personal project</small>
     <p>A personal investment portfolio tracker developed in Python with a PostgreSQL backend. Motivated by the gap between available tools and individual analytical needs, and a structured opportunity to develop database modelling skills.</p>
     <div class="inside">
@@ -514,8 +500,7 @@ footer .mail{display:inline-block;font-size:clamp(22px,3vw,44px);margin:28px 0 2
         </div>
   </div>
   <div popover id="story-next" aria-label="What I want to build">
-    <button class="x" popovertarget="story-next" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2>What I want to build</h2>
+    <header><h2>What I want to build</h2><button class="x" popovertarget="story-next" popovertargetaction="hide" aria-label="Close">×</button></header>
     <p class="say">I want to build ventures, and take ideas from a concept to something real. For me that includes the go-to-market, the business plan and the growth strategy, and also deciding what gets built and doing the design research for it. I want to do this work hands-on.</p>
     <div class="thirds">
       <div><h3>Early-stage startups</h3><p>A founding team or seed-stage company, with ownership of real deliverables: defining MVP scope and the business plan behind it, running user interviews and design sprints, mapping the go-to-market and growth strategy, iterating on problem-solution fit.</p></div>
